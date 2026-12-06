@@ -1,21 +1,24 @@
 /**
- * @version     1.11 (2025.09.17)
+ * @version     1.12 (2026.12.06)
  * @package     uEmbed.js
  * @author      Fotis Evangelou
  * @url         https://nuevvo.com
- * @copyright   Copyright (c) 2018 - 2025 Nuevvo Webware P.C. All rights reserved.
+ * @copyright   Copyright (c) 2018 - 2026 Nuevvo Webware P.C. All rights reserved.
  * @license     Commercial
  */
 
 var uEmbed = {
-    timestamp: '20250917_1920',
+    timestamp: '20261206_1440',
     timestampDev: function () {
         var d = new Date();
         return d.getFullYear() + (d.getMonth() + 1).toString().padStart(2, '0') + d.getDate().toString().padStart(2, '0') + '_' + d.getHours().toString().padStart(2, '0') + d.getMinutes().toString().padStart(2, '0') + d.getSeconds().toString().padStart(2, '0');
     },
     cssFile: function () {
         var isDev = this.getVars('dev');
-        var uEmbedPath = this.jsFile().path.split('/uembed.js')[0];
+        const uEmbedJSPath = new URL(this.jsFile().src);
+        uEmbedJSPath.pathname = uEmbedJSPath.pathname.replace(/uembed\.js$/, "uembed.css");
+        //var uEmbedPath = this.jsFile().src.replace('/uembed.js', '/uembed.css');
+        const uEmbedPath = uEmbedJSPath.toString();
         return uEmbedPath + '/uembed.css?t=' + (isDev ? uEmbed.timestampDev() : uEmbed.timestamp);
     },
     jsFile: function () {
@@ -24,6 +27,7 @@ var uEmbed = {
             var scriptSrc = scripts[i].src;
             if (scriptSrc.indexOf('/uembed.js') > 0) {
                 return {
+                    src: scriptSrc,
                     file: 'uembed.js',
                     path: scriptSrc
                 };
