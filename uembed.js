@@ -36,7 +36,7 @@
     'use strict';
 
     const VERSION = '2.0';
-    const BUILD = '20261206_2300';
+    const BUILD = '20261207_0000';
 
     /* ---------------------------------------------------------------------
      * Configuration (read once, while document.currentScript is available)
@@ -145,9 +145,10 @@
             document.body.appendChild(s);
         });
 
+    /* Returns a promise that settles once the script has loaded (or failed) */
     const useScript = (key, els) => {
         const def = SCRIPTS[key];
-        if (!def) return;
+        if (!def) return Promise.resolve();
         const pending = scriptState.get(key);
         if (!pending) {
             /* First use: the script scans the whole document when it runs, so it will find these embeds */
@@ -155,17 +156,17 @@
             const p = injectScript(def);
             p.catch(() => scriptState.delete(key));
             scriptState.set(key, p);
-            return;
+            return p.catch(() => {});
         }
         /* Already loading or loaded: hand the new embeds over once it's ready */
-        pending.then(() => {
+        return pending.then(() => {
             if (def.refresh) {
                 def.refresh(els);
             } else {
                 /* No public re-scan API (imgur, Tenor): re-run the cached script */
-                injectScript(def);
+                return injectScript(def);
             }
-        });
+        }).catch(() => {});
     };
 
     /* ---------------------------------------------------------------------
@@ -755,7 +756,13 @@
             }
         });
 
-        Object.keys(byScript).forEach((key) => useScript(key, byScript[key]));
+        /* Instagram's embed.js does nothing if Facebook's SDK (window.FB) is already on the page,
+           so when a page needs both, Facebook waits until Instagram's script has run */
+        const keys = Object.keys(byScript);
+        if (byScript.instagram && byScript.facebook) {
+            useScript('instagram', byScript.instagram).finally(() => useScript('facebook', byScript.facebook));
+        }
+        keys.filter((key) => !(byScript.instagram && byScript.facebook && (key === 'instagram' || key === 'facebook'))).forEach((key) => useScript(key, byScript[key]));
     };
 
     /* ---------------------------------------------------------------------
