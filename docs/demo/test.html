@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=1" />
+        <title>uEmbed Demos</title>
+        <style>
+            body {font-family:Arial, sans-serif;margin:0;padding:10px;}
+            h1 {text-align:center;}
+            #modes {text-align:center;margin:0 0 20px;}
+            #container {display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));grid-gap:20px;max-width:1200px;padding:0;margin:0 auto;}
+        </style>
+    </head>
+    <body>
+        <h1>uEmbed.js Demos</h1>
+        <nav id="modes">Mode: <a href="?mode=dom">dom (default)</a> · <a href="?mode=dom&amp;watch=1">dom + watch</a> · <a href="?mode=block">block</a> · <a href="?mode=html">html</a> — current: <strong id="currentMode"></strong></nav>
+        <div id="container">
+
+            <div class="leftPane">
+                <h2>New in v2.0</h2>
+                <p>Listener test (bound before uEmbed runs): <button type="button" id="listenerTest">Click me</button> <span id="listenerResult"></span></p>
+                <p>(d) Line in a paragraph:<br>https://youtu.be/j6vVP91C3Iw<br>Text after the video, same paragraph.</p>
+                <p>(c) URL in brackets that the CMS editor auto-linked:</p>
+                <p>{<a href="https://www.youtube.com/watch?v=j6vVP91C3Iw">https://www.youtube.com/watch?v=j6vVP91C3Iw</a>}</p>
+                <p>(d) Bare URL alone on its line (on by default, <code>bare=0</code> turns it off):</p>
+                <p>https://vimeo.com/76979871</p>
+                <p>(d) Bare auto-linked URL alone on its line:</p>
+                <p><a href="https://youtu.be/f1qmI7IzFIA?t=1m5s">https://youtu.be/f1qmI7IzFIA?t=1m5s</a></p>
+                <p>(d) Lines separated by &lt;br&gt;:<br>https://x.com/YMUKofficial/status/1884609486905540988<br>Text after the X post.</p>
+                <p>Left alone: a URL inside a sentence, https://www.youtube.com/watch?v=j6vVP91C3Iw, stays text.</p>
+                <p>Left alone: <a href="https://www.youtube.com/watch?v=j6vVP91C3Iw">a link with its own text</a></p>
+                <p><a href="https://www.youtube.com/watch?v=j6vVP91C3Iw">Left alone: a link with its own text, alone on its line</a></p>
+                <pre>Left alone (inside pre): {https://youtu.be/j6vVP91C3Iw}</pre>
+                <p>Left alone (unsupported site): {https://example.com/video/123}</p>
+                <p>Left alone (not a URL): {just some text in braces}</p>
+
+                <h2>Most Popular</h2>
+                <p>A broken embed</p>
+                <p>{https://twitter.com/kilicdarogluk/status/165782594055305216}</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Massa tempor nec feugiat nisl pretium. In iaculis nunc sed augue lacus viverra vitae congue eu. At tellus at urna condimentum mattis pellentesque id nibh. Pretium aenean pharetra magna ac placerat vestibulum. Integer enim neque volutpat ac tincidunt vitae semper. Dictum sit amet justo donec enim diam vulputate ut. Ut tellus elementum sagittis vitae et leo duis. Vitae sapien pellentesque habitant morbi. Pellentesque diam volutpat commodo sed egestas egestas fringilla. A arcu cursus vitae congue mauris rhoncus aenean vel elit. Potenti nullam ac tortor vitae purus faucibus ornare suspendisse sed.</p>
+                <p>{https://www.youtube.com/watch?v=f1qmI7IzFIA&t=157s}</p>
+                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies.</p>
+                <p>{https://youtu.be/j6vVP91C3Iw}</p>
+                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
+                <p>{https://www.youtube.com/shorts/59PFh_YnbJc}</p>
+                <p>A YouTube Shorts clip</p>
+                <p>Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
+                <p>{https://twitter.com/LubenMag/status/1645449538621042692}</p>
+                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
+                <p>{https://x.com/YMUKofficial/status/1884609486905540988}</p>
+                <p>A post on X</p>
+                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
+                <p>{https://www.instagram.com/p/Cqu_SW5gb_W/?hl=en}</p>
+                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
+                <p>{https://www.tiktok.com/@lubentv/video/7219325272015883547?test=1}</p>
+                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
+                <p>{https://www.facebook.com/iEidiseis.gr/posts/793900155589704}</p>
+                <p>{https://www.facebook.com/PolakisPavlos/posts/762612508557158}</p>
+                <p>{https://www.facebook.com/watch?v=509108281335995}</p>
+                <p>{https://www.facebook.com/nerdcult.gr/videos/2598901857019498/}</p>
+                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
+            </div>
+
+            <div class="rightPane">
+                <h2>Everything Else</h2>
+                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
+                <p>{https://www.dailymotion.com/video/x8k7iqk}</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Massa tempor nec feugiat nisl pretium. In iaculis nunc sed augue lacus viverra vitae congue eu. At tellus at urna condimentum mattis pellentesque id nibh. Pretium aenean pharetra magna ac placerat vestibulum. Integer enim neque volutpat ac tincidunt vitae semper. Dictum sit amet justo donec enim diam vulputate ut. Ut tellus elementum sagittis vitae et leo duis. Vitae sapien pellentesque habitant morbi. Pellentesque diam volutpat commodo sed egestas egestas fringilla. A arcu cursus vitae congue mauris rhoncus aenean vel elit. Potenti nullam ac tortor vitae purus faucibus ornare suspendisse sed.</p>
+                <p>{https://www.flickr.com/photos/sylviafurrer/52814353468/in/photolist-2ou3qsv-2oqhFzd-2opkuV8-2ot2ngb-2orU1zw-2orPHDc-2otoLe1-2orj2id-2oqkRht-2osFZrN-2oqWfAj-2otRNBS-2oodqtd-2orLio1-2otq5X6-2otSb8j-2orWDZh-2orL1X8-2oq8s4i-2opsgM3-2ooAVqS-2oqjEs1-2osorSX-2oqszjt-2opMZaB-2ot3SEj-2orJL5K-2otMVZa-2oocDkF-2orw3zn-2opL8Yd-2orZztj-2otsgky-2orhX8c-2orWqwq-2or96oq-2oqd9Hi-2orQs7c-2otV8iD-2osjACw-2opT4RG-2oqro5i-2opvU5E-2or99sn-2opjvy4-2orawaC-2opJRN5-2orddcM-2oo1y4x-2oppMT1}</p>
+                <p>{https://www.flickr.com/photos/blavandmaster/52824518156/in/explore-2023-04-18/}</p>
+                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
+                <p>{https://giphy.com/gifs/joker-batman-christian-bale-k75ngU7xpje0M}</p>
+                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
+                <p>{https://imgur.com/gallery/O105bFO}</p>
+                <p>{https://imgur.com/gallery/lP9COeM}</p>
+                <p>{https://imgur.com/user/hotcoffee9520/favorites/icgSsve}</p>
+                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
+                <p>{https://soundcloud.com/diiv/doused}</p>
+                <p>{https://soundcloud.com/wichita-recordings/sets/wichita-best-of-2011}</p>
+                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
+                <p>{https://tenor.com/view/john-jonah-jameson-lol-laughing-hysterically-laughing-out-loud-funny-gif-17710543}</p>
+                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
+                <p>{https://vimeo.com/channels/staffpicks/813227141}</p>
+                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
+            </div>
+
+        </div>
+        <script>
+            /* Demo only: a listener bound before uEmbed runs. mode=html loses it; block and dom keep it. */
+            document.getElementById('listenerTest').addEventListener('click', function () {
+                document.getElementById('listenerResult').textContent = 'listener still attached ✔';
+            });
+
+            /* Demo only: load uEmbed with the mode (and watch) picked in this page's URL */
+            var params = new URLSearchParams(location.search);
+            var mode = params.get('mode') || 'dom';
+            var watch = params.get('watch') === '1';
+            document.getElementById('currentMode').textContent = mode + (watch ? ' + watch' : '');
+            var s = document.createElement('script');
+            s.src = '../releases/2.0/uembed.js?context=rightPaneOFF&dev=1&mode=' + mode + (watch ? '&watch=1' : '') + '&t=' + Date.now();
+            document.body.appendChild(s);
+
+            /* Demo only: content added after load. Only mode=dom with watch=1 picks it up (MutationObserver). */
+            document.addEventListener('uembedLoaded', function () {
+                setTimeout(function () {
+                    var p = document.createElement('div');
+                    p.id = 'lateContent';
+                    p.innerHTML = '<h2>Added 2s after load</h2><p>{https://x.com/YMUKofficial/status/1884609486905540988}</p><p>https://vimeo.com/76979871</p>';
+                    document.querySelector('.leftPane').prepend(p);
+                }, 2000);
+            });
+        </script>
+    </body>
+</html>

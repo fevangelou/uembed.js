@@ -1,5 +1,5 @@
 /**
- * @version     1.12 (2026.12.06)
+ * @version     2.0 (2026.12.06)
  * @package     uEmbed.js
  * @author      Fotis Evangelou
  * @url         https://nuevvo.com
@@ -13,18 +13,31 @@
     .embedIsImage {}
     .embedIsVideo {}
 .uEmbedContainer br {display:none;}
-.uEmbedContainer.embedIsAudio iframe,
+.uEmbedContainer iframe {max-width:100%;} /* never wider than the container, even when a provider sets a fixed width (e.g. imgur) */
 .uEmbedContainer.embedIsImage iframe,
 .uEmbedContainer.embedIsVideo iframe {display:block;width:100% !important;height:auto !important;aspect-ratio:14/9;}
+/* Audio players keep the height their provider gives them: they're sized by content, not by an aspect ratio */
+.uEmbedContainer.embedIsAudio iframe {display:block;width:100% !important;border:0;}
 
-.uEmbedContainer.embedIsAudio iframe {min-width:320px;}
 .uEmbedContainer.embedIsGeneric {text-align:center;}
 .uEmbedContainer.embedIsGeneric iframe {display:block;border:0;width:100% !important;margin:auto !important;}
-.uEmbedContainer.embedIsImage img {display:block;width:100%;min-width:320px;height:auto;}
+.uEmbedContainer.embedIsImage img {display:block;width:100%;height:auto;}
 
 a.embedHasLink {display:block;position:relative;}
 span.embedHasCaption {display:none;}
 a.embedHasLink > img + span.embedHasCaption {display:block;position:absolute;right:0;bottom:10px;background:#000;opacity:0.8;padding:5px 10px;color:#fff;font-size:12px;font-family:sans-serif;}
+
+/* Thumbnail card that links out (e.g. Dailymotion without a Player ID) */
+a.uEmbedThumb {display:block;position:relative;background:#000;}
+a.uEmbedThumb img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
+a.uEmbedThumb > img + span.embedHasCaption {display:block;position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(0,0,0,0.75);color:#fff;font-size:13px;font-family:sans-serif;text-align:left;}
+a.uEmbedThumb .uEmbedPlay {position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(0,0,0,0.75);}
+a.uEmbedThumb .uEmbedPlay::after {content:'';position:absolute;left:28px;top:14px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff;}
+a.uEmbedThumb:hover .uEmbedPlay, a.uEmbedThumb:focus-visible .uEmbedPlay {background:#0066dc;}
+
+/* For SoundCloud and Spotify: player heights come from the iframe itself (SoundCloud: 166px track, 450px set;
+   Spotify: 152px track/episode, 352px album/playlist/artist/show), so only the styling lives here */
+.uEmbedContainer iframe.mediaIsSpotify {border-radius:12px;}
 
 /* For Giphy */
 .uEmbedContainer.embedIsGeneric iframe[src*="giphy.com"] {height:auto;aspect-ratio:14/9;}
@@ -48,3 +61,6 @@ a.embedHasLink > img + span.embedHasCaption {display:block;position:absolute;rig
 }
 
 .uEmbedNotLoaded {font-family:sans-serif;font-size:14px;color:#333;text-align:center;padding:15px 0;margin:15px auto;width:80%;background:#efefef;}
+
+/* Shown while an oEmbed (X, Vimeo, SoundCloud etc.) is being fetched */
+.uEmbedPlaceholder {display:block;font-family:sans-serif;font-size:14px;text-align:center;padding:15px 0;word-break:break-all;}

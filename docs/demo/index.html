@@ -1,71 +1,392 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=1" />
-        <title>uEmbed Demos</title>
-        <style>
-            body {font-family:Arial, sans-serif;margin:0;padding:10px;}
-            h1 {text-align:center;}
-            #container {display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));grid-gap:20px;max-width:1200px;padding:0;margin:0 auto;}
-        </style>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Mostly Feedback: rock news, reviews and other noise (a uEmbed.js demo)</title>
+        <meta name="description" content="Mostly Feedback is a fictional rock music site built to demo uEmbed.js: paste a media URL, get a responsive embed." />
+        <meta name="theme-color" content="#0078bf" />
+        <link rel="preload" href="static/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="static/css/site.css" />
     </head>
-    <body>
-        <h1>uEmbed.js Demos</h1>
-        <div id="container">
+    <body id="top">
+        <a class="skip" href="#main">Skip to the stories</a>
 
-            <div class="leftPane">
-                <h2>Most Popular</h2>
-                <p>A broken embed</p>
-                <p>{https://twitter.com/kilicdarogluk/status/165782594055305216}</p>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Massa tempor nec feugiat nisl pretium. In iaculis nunc sed augue lacus viverra vitae congue eu. At tellus at urna condimentum mattis pellentesque id nibh. Pretium aenean pharetra magna ac placerat vestibulum. Integer enim neque volutpat ac tincidunt vitae semper. Dictum sit amet justo donec enim diam vulputate ut. Ut tellus elementum sagittis vitae et leo duis. Vitae sapien pellentesque habitant morbi. Pellentesque diam volutpat commodo sed egestas egestas fringilla. A arcu cursus vitae congue mauris rhoncus aenean vel elit. Potenti nullam ac tortor vitae purus faucibus ornare suspendisse sed.</p>
-                <p>{https://www.youtube.com/watch?v=f1qmI7IzFIA&t=157s}</p>
-                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies.</p>
-                <p>{https://youtu.be/j6vVP91C3Iw}</p>
-                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
-                <p>{https://www.youtube.com/shorts/59PFh_YnbJc}</p>
-                <p>A YouTube Shorts clip</p>
-                <p>Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
-                <p>{https://twitter.com/LubenMag/status/1645449538621042692}</p>
-                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
-                <p>{https://x.com/YMUKofficial/status/1884609486905540988}</p>
-                <p>A post on X</p>
-                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
-                <p>{https://www.instagram.com/p/Cqu_SW5gb_W/?hl=en}</p>
-                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
-                <p>{https://www.tiktok.com/@lubentv/video/7219325272015883547?test=1}</p>
-                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
-                <p>{https://www.facebook.com/iEidiseis.gr/posts/793900155589704}</p>
-                <p>{https://www.facebook.com/PolakisPavlos/posts/762612508557158}</p>
-                <p>{https://www.facebook.com/watch?v=509108281335995}</p>
-                <p>{https://www.facebook.com/nerdcult.gr/videos/2598901857019498/}</p>
-                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
+        <header class="masthead">
+            <div class="wrap topline">
+                <p>6 December 2026</p>
+                <ul class="social" aria-label="Follow Mostly Feedback">
+                    <li><a href="https://www.youtube.com/" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-youtube"></use></svg></a></li>
+                    <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-instagram"></use></svg></a></li>
+                    <li><a href="https://x.com/" aria-label="X"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-twitter-x"></use></svg></a></li>
+                    <li><a href="https://www.tiktok.com/" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-tiktok"></use></svg></a></li>
+                    <li><a href="https://www.facebook.com/" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-facebook"></use></svg></a></li>
+                </ul>
             </div>
-
-            <div class="rightPane">
-                <h2>Everything Else</h2>
-                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
-                <p>{https://www.dailymotion.com/video/x8k7iqk}</p>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Massa tempor nec feugiat nisl pretium. In iaculis nunc sed augue lacus viverra vitae congue eu. At tellus at urna condimentum mattis pellentesque id nibh. Pretium aenean pharetra magna ac placerat vestibulum. Integer enim neque volutpat ac tincidunt vitae semper. Dictum sit amet justo donec enim diam vulputate ut. Ut tellus elementum sagittis vitae et leo duis. Vitae sapien pellentesque habitant morbi. Pellentesque diam volutpat commodo sed egestas egestas fringilla. A arcu cursus vitae congue mauris rhoncus aenean vel elit. Potenti nullam ac tortor vitae purus faucibus ornare suspendisse sed.</p>
-                <p>{https://www.flickr.com/photos/sylviafurrer/52814353468/in/photolist-2ou3qsv-2oqhFzd-2opkuV8-2ot2ngb-2orU1zw-2orPHDc-2otoLe1-2orj2id-2oqkRht-2osFZrN-2oqWfAj-2otRNBS-2oodqtd-2orLio1-2otq5X6-2otSb8j-2orWDZh-2orL1X8-2oq8s4i-2opsgM3-2ooAVqS-2oqjEs1-2osorSX-2oqszjt-2opMZaB-2ot3SEj-2orJL5K-2otMVZa-2oocDkF-2orw3zn-2opL8Yd-2orZztj-2otsgky-2orhX8c-2orWqwq-2or96oq-2oqd9Hi-2orQs7c-2otV8iD-2osjACw-2opT4RG-2oqro5i-2opvU5E-2or99sn-2opjvy4-2orawaC-2opJRN5-2orddcM-2oo1y4x-2oppMT1}</p>
-                <p>{https://www.flickr.com/photos/blavandmaster/52824518156/in/explore-2023-04-18/}</p>
-                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
-                <p>{https://giphy.com/gifs/joker-batman-christian-bale-k75ngU7xpje0M}</p>
-                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
-                <p>{https://imgur.com/gallery/O105bFO}</p>
-                <p>{https://imgur.com/gallery/lP9COeM}</p>
-                <p>{https://imgur.com/user/hotcoffee9520/favorites/icgSsve}</p>
-                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
-                <p>{https://soundcloud.com/diiv/doused}</p>
-                <p>{https://soundcloud.com/wichita-recordings/sets/wichita-best-of-2011}</p>
-                <p>Suspendisse potenti nullam ac tortor. Et magnis dis parturient montes nascetur ridiculus mus. Leo vel fringilla est ullamcorper. Consectetur lorem donec massa sapien faucibus et. Quis hendrerit dolor magna eget est lorem ipsum. Amet justo donec enim diam vulputate ut. Varius quam quisque id diam vel quam elementum pulvinar etiam. Vel quam elementum pulvinar etiam non quam lacus suspendisse. Amet nisl purus in mollis. Mus mauris vitae ultricies leo integer malesuada. Accumsan in nisl nisi scelerisque eu ultrices vitae auctor. A lacus vestibulum sed arcu non odio. Turpis in eu mi bibendum. Dignissim suspendisse in est ante in nibh. Viverra aliquet eget sit amet tellus cras. Massa ultricies mi quis hendrerit dolor magna eget. Faucibus turpis in eu mi bibendum neque egestas congue quisque.</p>
-                <p>{https://tenor.com/view/john-jonah-jameson-lol-laughing-hysterically-laughing-out-loud-funny-gif-17710543}</p>
-                <p>Curabitur gravida arcu ac tortor dignissim convallis aenean et. Metus dictum at tempor commodo. Consectetur lorem donec massa sapien faucibus et molestie. Donec et odio pellentesque diam volutpat commodo sed. Enim nunc faucibus a pellentesque sit amet porttitor. Posuere sollicitudin aliquam ultrices sagittis. Ut enim blandit volutpat maecenas. Diam in arcu cursus euismod. Tristique et egestas quis ipsum suspendisse ultrices. Lorem sed risus ultricies tristique nulla aliquet enim tortor at. Lorem sed risus ultricies tristique nulla aliquet enim.</p>
-                <p>{https://vimeo.com/channels/staffpicks/813227141}</p>
-                <p>Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Gravida dictum fusce ut placerat orci. Netus et malesuada fames ac turpis egestas integer eget. In ornare quam viverra orci sagittis eu volutpat odio facilisis. Non enim praesent elementum facilisis leo vel fringilla est ullamcorper. Urna molestie at elementum eu facilisis sed odio morbi. Dui id ornare arcu odio ut sem nulla pharetra. Penatibus et magnis dis parturient montes nascetur. Ornare aenean euismod elementum nisi.</p>
+            <div class="wrap brand">
+                <a class="logo" href="#top" aria-label="Mostly Feedback, home"><span data-ink="Mostly Feedback">Mostly Feedback</span></a>
+                <p class="tagline">Rock news, reviews and other noise. Started in a garage. Never really left.</p>
             </div>
+            <nav class="wrap nav" aria-label="Sections">
+                <ul>
+                    <li><a href="#malcolm">Features</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#foo">Foo week</a></li>
+                    <li><a href="#vertical">Shorts</a></li>
+                    <li><a href="#listen">Playlist</a></li>
+                    <li><a href="#funny">Funny bits</a></li>
+                    <li><a href="#photos">Photos</a></li>
+                </ul>
+                <details class="menu">
+                    <summary><svg class="icon open" aria-hidden="true"><use href="static/img/icons.svg#i-list"></use></svg><svg class="icon close" aria-hidden="true"><use href="static/img/icons.svg#i-x-lg"></use></svg> Menu</summary>
+                    <ul>
+                        <li><a href="#malcolm">Features</a></li>
+                        <li><a href="#videos">Videos</a></li>
+                        <li><a href="#foo">Foo week</a></li>
+                        <li><a href="#vertical">Shorts</a></li>
+                        <li><a href="#listen">Playlist</a></li>
+                        <li><a href="#funny">Funny bits</a></li>
+                        <li><a href="#photos">Photos</a></li>
+                    </ul>
+                </details>
+                <span class="issue">Issue 212, turned up to 11</span>
+            </nav>
+        </header>
 
-        </div>
-        <script src="./uembed.js?context=rightPaneOFF&t=20261206_1500"></script>
+        <main id="main">
+
+            <!-- Lead story: a bare URL on its own line becomes the video -->
+            <section class="wrap lead" aria-labelledby="lead-title">
+                <div class="lead-media">
+                    <p>https://www.youtube.com/watch?v=v2AC41dglnM</p>
+                </div>
+                <div class="lead-copy">
+                    <h1 id="lead-title">One riff, thirty-six years, every stadium on earth</h1>
+                    <p class="standfirst">“Thunderstruck” opened <em>The Razors Edge</em> in 1990. It still opens arguments about the best intro in rock. We have settled the argument. It's this one.</p>
+                    <p class="byline">By the Mostly Feedback desk, with the volume where it belongs</p>
+                    <ul class="also">
+                        <li><a href="#malcolm">Malcolm Young, the engine room</a></li>
+                        <li><a href="#vertical">A thousand musicians, one invitation</a></li>
+                        <li><a href="#funny">The amp that goes to eleven</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Feature with sidebar -->
+            <section id="malcolm" class="wrap feature" aria-labelledby="malcolm-title">
+                <article class="prose">
+                    <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-vinyl-fill"></use></svg>Long read</span>
+                    <h2 id="malcolm-title">Malcolm Young, the engine room</h2>
+                    <p class="dek">Angus got the schoolboy shorts and the spotlight. His big brother got the songs, the rhythm and the final say.</p>
+
+                    <p>Ask a guitarist to name the greatest rhythm player in rock and a surprising number will skip the obvious names and say Malcolm Young. Born in Glasgow in 1953 and raised in Sydney, he started AC/DC with his younger brother Angus in 1973. For the next four decades he stood at the back, next to the drum riser, playing open chords on a battered Gretsch as if every one of them was the last.</p>
+                    <p>He rarely took a solo. He didn't need to. The riffs that built the band, from “Highway to Hell” to “Back in Black”, were as much his as anyone's, and the band's famous lack of frills came from him. Dementia forced him to retire in 2014; his nephew Stevie Young took his place. Malcolm died on 18 November 2017, aged 64.</p>
+
+                    <figure class="duo">
+                        <span class="print"><img src="static/img/acdc-buenos-aires.webp" width="1600" height="855" alt="AC/DC on stage under a giant locomotive set, Black Ice Tour, Buenos Aires" loading="lazy" /></span>
+                        <figcaption>The Black Ice Tour reaches Buenos Aires, December 2009, Malcolm on rhythm. Photo: Ed Vill, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.</figcaption>
+                    </figure>
+
+                    <p>The tributes came from everywhere, and they came fast. The Foo Fighters posted theirs:</p>
+                    <p>{https://www.facebook.com/foofighters/posts/10159514045610545}</p>
+                    <p>Guns N' Roses, mid-tour, paid their respects on stage and shared the footage:</p>
+                    <p>{https://www.facebook.com/gunsnroses/videos/10155951755248069}</p>
+
+                    <blockquote><p>He rarely took a solo. He didn't need to.</p></blockquote>
+
+                    <p>If you want to understand what Malcolm did, watch a crowd. Here are 2009's River Plate shows, where a stadium in Buenos Aires jumped in time with a rhythm guitarist most of them couldn't see:</p>
+                    <p>{<a href="https://vimeo.com/21707884">https://vimeo.com/21707884</a>}</p>
+                    <p>And from one fan's camera, the same tour from the cheap seats:</p>
+                    <p>{https://www.flickr.com/photos/edvill/4238327881}</p>
+                    <p>Plenty of bands have tried to sound like AC/DC. Almost none of them work out that the trick isn't the lead guitar. It's the space between the chords, and who decides how long it lasts.</p>
+                </article>
+
+                <aside class="sidebar" aria-label="From the feeds">
+                    <h3>From the feeds</h3>
+                    <p>https://twitter.com/KirkHammett/status/932039155986477056</p>
+                    <p>{https://twitter.com/acdc/status/1151133284723654658}</p>
+                    <p>{https://www.flickr.com/photos/wonker/3443248800}</p>
+                </aside>
+            </section>
+
+            <!-- Video grid: different sizes -->
+            <section id="videos" class="wrap" aria-labelledby="videos-title">
+                <div class="section-head">
+                    <h2 id="videos-title">Videos we keep rewatching</h2>
+                    <p>Music videos and concert films we can't stop playing. Click carefully: you will lose an afternoon.</p>
+                </div>
+                <div class="grid">
+                    <article class="card s-8">
+                        <p>{https://www.youtube.com/watch?v=fJ9rUzIMcZQ}</p>
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>Queen, 1975</span>
+                        <h3>Six minutes, no chorus, number one anyway</h3>
+                        <p>Every record executive said “Bohemian Rhapsody” was too long for radio. Radio disagreed, for nine weeks at the top of the UK chart.</p>
+                    </article>
+                    <div class="stack s-4">
+                        <article class="card">
+                            <p>https://www.youtube.com/watch?v=eBG7P-K-r1Y</p>
+                            <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>Foo Fighters, 1997</span>
+                            <h3>“Everlong” still sounds like a sprint</h3>
+                        </article>
+                        <article class="card">
+                            <p>{https://www.youtube.com/watch?v=hTWKbfoikeg}</p>
+                            <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>Nirvana, 1991</span>
+                            <h3>The pep rally that ended hair metal</h3>
+                        </article>
+                    </div>
+                    <article class="card s-4">
+                        <p>{https://www.dailymotion.com/video/x1zvu2z}</p>
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>Gary Moore, live</span>
+                        <h3>“Out in the Fields”, louder than the record</h3>
+                        <p>Moore wrote it with Phil Lynott in 1985. Live, he played it like he still had something to prove.</p>
+                    </article>
+                    <article class="card s-4">
+                        <p>{https://vimeo.com/24646160}</p>
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>The Material, Whisky a Go Go</span>
+                        <h3>A Sunset Strip Friday night</h3>
+                        <p>The Whisky has hosted everyone from the Doors to Guns N' Roses. This was a night for a band still on the way up.</p>
+                    </article>
+                    <article class="card s-4">
+                        <p>{https://www.youtube.com/watch?v=1w7OgIMMRc4}</p>
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>Guns N' Roses, 1987</span>
+                        <h3>The riff that started as a warm-up</h3>
+                        <p>Slash was reportedly just goofing around with a string-skipping exercise. Then Axl heard it.</p>
+                    </article>
+                    <!-- Glomex: paste a current exchange URL from your Glomex account here. The sample
+                         v-dd8wlm9qiidd?integrationId=40599y14juihe6ly now returns "playlist not found".
+                    <article class="card s-6 wide-tablet">
+                    <p>GLOMEX EXCHANGE URL HERE, in curly braces</p>
+                    <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>Via Glomex</span>
+                    <h3>From the video exchange</h3>
+                    <p>Publishers using Glomex paste the oEmbed URL from the exchange and uEmbed builds the player.</p>
+                    </article>
+                    -->
+                    <article class="card s-6 wide-tablet">
+                        <p>{https://vimeo.com/113966181}</p>
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>DEVO, live</span>
+                        <h3>Are we not men? We are a concert film</h3>
+                        <p>“Uncontrollable Urge”, played at full tilt in Oakland, energy domes and all.</p>
+                    </article>
+                    <article class="card s-6 wide-tablet">
+                        <p>{https://vimeo.com/7057339}</p>
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-play-fill"></use></svg>The Stone Foxes</span>
+                        <h3>A rock 'n' roll spectacle on a club budget</h3>
+                        <p>San Francisco blues-rock, filmed the way small shows feel: sweaty, close and slightly too loud.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Foo week -->
+            <section id="foo" class="wrap" aria-labelledby="foo-title">
+                <div class="section-head">
+                    <h2 id="foo-title">A week of Foo Fighters</h2>
+                    <p>Thirty-odd years of Dave Grohl being the nicest man in a very loud room.</p>
+                </div>
+                <div class="grid">
+                    <figure class="duo blue s-8">
+                        <span class="print"><img src="static/img/foo-fighters-live.webp" width="1200" height="819" alt="Foo Fighters on stage under red lights in front of a packed crowd" loading="lazy" /></span>
+                        <figcaption>Foo Fighters live. Photo: Jo, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.</figcaption>
+                    </figure>
+                    <div class="s-4">
+                        <p>{https://www.instagram.com/p/DcQuhV2x4q2/}</p>
+                    </div>
+                </div>
+                <div class="masonry">
+                    <article class="card">
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-headphones"></use></svg>The song, not the video</span>
+                        <h3>“Everlong”, the usual closer</h3>
+                        <p>From 1997's <em>The Colour and the Shape</em>, and the song a Foo Fighters show most often ends with. Three minutes in, nobody is sitting down.</p>
+                        <p>https://open.spotify.com/track/5UWwZ5lm5PKu6eKsHAGxOk</p>
+                    </article>
+                    <article class="card">
+                        <p>{https://twitter.com/foofighters/status/1666105575711842304}</p>
+                        <p class="meta">June 2023: the band's first note to fans after returning to the road.</p>
+                    </article>
+                    <article class="card">
+                        <p>{https://open.spotify.com/artist/7jy3rLJdDQY21OgRLCZ9sD}</p>
+                        <p class="meta">Everything they've released, in one player.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Vertical videos: one row, swipeable on phones -->
+            <section id="vertical" class="wrap" aria-labelledby="vertical-title">
+                <div class="section-head">
+                    <h2 id="vertical-title">Shot on a phone</h2>
+                    <p>Shorts and TikToks: the format rock spent years pretending not to like.</p>
+                </div>
+                <ol class="reel">
+                    <li>
+                        <p>https://www.youtube.com/shorts/2oWJwO7h9Us</p>
+                        <h3>A thousand musicians, one invitation</h3>
+                        <p class="meta">Cesena, Italy, July 2015: 1,000 musicians play “Learn to Fly” to ask the Foo Fighters to come to town. They came that November.</p>
+                    </li>
+                    <li>
+                        <p>https://www.tiktok.com/@brandon.toews/video/7043164545514360070</p>
+                        <h3>The drum intro everyone is learning</h3>
+                        <p class="meta">Grohl's opening to Queens of the Stone Age's “Song for the Dead”, one bedroom kit at a time.</p>
+                    </li>
+                    <li>
+                        <p>https://www.youtube.com/shorts/0588j3xHocM</p>
+                        <h3>Dave Grohl versus a crane</h3>
+                        <p class="meta">Bizarre Festival, Germany, 2000. Stage equipment was never meant to be this much fun.</p>
+                    </li>
+                    <li>
+                        <p>https://www.tiktok.com/@bucketsthedrummer/video/7119578819886992682</p>
+                        <h3>Same intro, another drummer</h3>
+                        <p class="meta">The trend that made a 2002 album track a rite of passage.</p>
+                    </li>
+                    <li>
+                        <p>https://www.youtube.com/shorts/6obzj87Tjj8</p>
+                        <h3>An actual air guitar champion</h3>
+                        <p class="meta">Yes, there are rules. No, there is no guitar.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Listen: a playlist of audio embeds -->
+            <section id="listen" class="wrap" aria-labelledby="listen-title">
+                <div class="section-head">
+                    <h2 id="listen-title">The office stereo</h2>
+                    <p>This week's playlist. The office stereo is a laptop and two speakers held together with gaffer tape.</p>
+                </div>
+                <div class="grid listen">
+                    <div class="ink-panel s-5">
+                        <span class="kicker"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-vinyl-fill"></use></svg>Start here</span>
+                        <h3>Rock Classics, then the whole of <em>Back in Black</em></h3>
+                        <p>Spotify's own rock playlist for the commute, and the second best-selling album of all time for the drive home.</p>
+                        <p>{https://open.spotify.com/playlist/37i9dQZF1DWXRqgorJj26U}</p>
+                        <p>{https://open.spotify.com/album/6mUdeDZCsExyJLMdAfDuwh}</p>
+                    </div>
+                    <ol class="playlist s-7">
+                        <li>
+                            <h3>AC/DC, “Thunderstruck”</h3>
+                            <p>https://open.spotify.com/intl-de/track/57bgtoPSgt236HzfBOd8kj</p>
+                        </li>
+                        <li>
+                            <h3>Nirvana, “Smells Like Teen Spirit”</h3>
+                            <p>https://open.spotify.com/track/5ghIJDpPoe3CfHMGu71E6T</p>
+                        </li>
+                        <li>
+                            <h3>DIIV, “Doused”</h3>
+                            <p>{https://soundcloud.com/diiv/doused}</p>
+                        </li>
+                        <li>
+                            <h3>Wichita Recordings, the best of 2011</h3>
+                            <p>{https://soundcloud.com/wichita-recordings/sets/wichita-best-of-2011}</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Funny bits: masonry, no gaps -->
+            <section id="funny" class="wrap funny" aria-labelledby="funny-title">
+                <div class="section-head">
+                    <h2 id="funny-title">Funny bits</h2>
+                    <p>Air guitar, air drums and one amplifier with ambitions. Not suitable for serious musicians, which is all of you.</p>
+                </div>
+                <div class="masonry">
+                    <article class="card">
+                        <p>{https://www.youtube.com/watch?v=KOO5S4vxi0o}</p>
+                        <h3>The amp that goes to eleven</h3>
+                        <p>Forty-two years after <em>This Is Spinal Tap</em>, every guitarist still checks the knobs.</p>
+                    </article>
+                    <article class="card">
+                        <p>{https://tenor.com/view/bill-and-ted-air-guitar-oh-yeah-awesome-smile-gif-16454789}</p>
+                        <h3>Most excellent technique</h3>
+                    </article>
+                    <article class="card">
+                        <p>{https://imgur.com/gallery/lP9COeM}</p>
+                        <h3>Tales from lockdown</h3>
+                    </article>
+                    <article class="card">
+                        <p>{https://giphy.com/gifs/dominorecordingco-franz-ferdinand-3o6gE7UDecboRIIeHu}</p>
+                        <h3>When the solo is yours</h3>
+                    </article>
+                    <article class="card">
+                        <p>{https://tenor.com/view/air-guitar-kangaroo-gif-6319813764378473898}</p>
+                        <h3>Bass player, probably</h3>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Photo desk: CC images only -->
+            <section id="photos" class="wrap photos" aria-labelledby="photos-title">
+                <div class="section-head">
+                    <h2 id="photos-title">From the photo desk</h2>
+                    <p>Crowds, cabinets, crates and one double-neck guitar, from photographers who share their work under Creative Commons.</p>
+                </div>
+                <div class="grid">
+                    <figure class="duo s-8">
+                        <span class="print"><img src="static/img/knebworth-1976.webp" width="1400" height="871" alt="A huge festival crowd stretching to the horizon at Knebworth House" loading="lazy" /></span>
+                        <figcaption>Knebworth, 1976: the Rolling Stones' crowd, as far as the lens could see. Photo: Sérgio Valle Duarte, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>.</figcaption>
+                    </figure>
+                    <figure class="duo blue s-4 tall">
+                        <span class="print"><img src="static/img/jimmy-page-1983.webp" width="1000" height="750" alt="Jimmy Page on stage playing a double-neck guitar" loading="lazy" /></span>
+                        <figcaption>Jimmy Page, ARMS benefit concert, Oakland, 1983. Photo: Andrew Smith, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>.</figcaption>
+                    </figure>
+                    <figure class="duo blue s-4">
+                        <span class="print"><img src="static/img/drummer.webp" width="1200" height="793" alt="A drummer mid-hit, cymbals in the foreground, black and white" loading="lazy" /></span>
+                        <figcaption>Nobody keeps time like the person with the most to carry home. Photo: Alexandre Dulaunoy, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>.</figcaption>
+                    </figure>
+                    <figure class="duo s-4">
+                        <span class="print"><img src="static/img/marshall-stacks.webp" width="1200" height="797" alt="Rows of Marshall amplifier stacks at a trade show stand" loading="lazy" /></span>
+                        <figcaption>A family portrait, Marshall edition. Photo: fvancini, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.</figcaption>
+                    </figure>
+                    <figure class="duo blue s-4">
+                        <span class="print"><img src="static/img/vinyl.webp" width="1200" height="797" alt="Rows of vinyl records in the crates of a record store" loading="lazy" /></span>
+                        <figcaption>Crate digging, the original algorithm. Photo: Fabien Barral, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <div class="footer-grid">
+                    <div>
+                        <h2>This isn't a real magazine</h2>
+                        <p><strong>Mostly Feedback</strong> is the demo site for <strong>uEmbed.js</strong>. Every video, post, track and GIF on this page started life as a plain URL in the page's HTML, the way an editor would paste it into a CMS. One script tag turned them into responsive embeds when the page loaded.</p>
+                        <pre><code>&lt;script src="uembed.js"&gt;&lt;/script&gt;</code></pre>
+                        <p>That's the whole integration, with the default settings. uEmbed loads its own CSS, so the embeds resize with the layout on phones, tablets and desktops.</p>
+                    </div>
+                    <div>
+                        <h3>How editors use it</h3>
+                        <ul>
+                            <li>Wrap a URL in curly braces anywhere in the text: <code>{https://vimeo.com/21707884}</code></li>
+                            <li>Or paste the URL on a line of its own, no braces needed.</li>
+                            <li>If the editor turns the URL into a link, that works too.</li>
+                            <li>Unsupported links and URLs inside a sentence are left alone.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>On this page</h3>
+                        <p>YouTube (videos and Shorts), Vimeo, Dailymotion, Facebook (posts and videos), Instagram, X, TikTok, SoundCloud, Spotify, Flickr, Giphy, Tenor and imgur. Third-party scripts such as X's widgets are loaded once, however many posts use them.</p>
+                    </div>
+                </div>
+
+                <div class="credits">
+                    <p><strong>Credits.</strong> Embedded media belongs to its owners and is served by each provider. The text is original. Photos come from Wikimedia Commons:</p>
+                    <ul>
+                        <li>AC/DC, Black Ice Tour, Buenos Aires: Ed Vill, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> (<a href="https://commons.wikimedia.org/wiki/File:AC_DC_Black_Ice_Tour_2009_Buenos_Aires_6_de_Diciembre_(4238189133).jpg">source</a>)</li>
+                        <li>Foo Fighters live: Jo, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Foo_Fighters_Live_21.jpg">source</a>)</li>
+                        <li>Record store crates: Fabien Barral, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> (<a href="https://commons.wikimedia.org/wiki/File:Vinyl_collection_at_a_record_store_(Unsplash).jpg">source</a>)</li>
+                        <li>Knebworth 1976: Sérgio Valle Duarte, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Crowd_at_Knebworth_House_-_Rolling_Stones_1976.jpg">source</a>)</li>
+                        <li>Jimmy Page, Oakland 1983: Andrew Smith, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Jimmy_Page_-_A.R.M.S._Concert,_Oakland,_Ca._1983.jpg">source</a>)</li>
+                        <li>Drummer: Alexandre Dulaunoy, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Crazy_drummer_-_Flickr_-_Alexandre_Dulaunoy.jpg">source</a>)</li>
+                        <li>Marshall amplifiers: fvancini, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Marshall_guitar_amplifiers_family.jpg">source</a>)</li>
+                        <li>Photos are shown as duotone prints. Fonts: Anton and Source Serif 4 (SIL Open Font License). Icons: <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> (MIT).</li>
+                    </ul>
+                </div>
+
+                <div class="colophon">
+                    <span>Mostly Feedback, a uEmbed.js demo by <a href="https://nuevvo.com">Nuevvo</a></span>
+                    <a href="https://github.com/fevangelou/uembed.js"><svg class="icon" aria-hidden="true"><use href="static/img/icons.svg#i-github"></use></svg> uEmbed.js on GitHub</a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="../releases/2.0/uembed.js"></script>
     </body>
 </html>
