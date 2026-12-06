@@ -56,14 +56,9 @@ small, .meta {font-size:0.875rem;}
 .social .icon {width:18px;height:18px;}
 
 .brand {padding-top:clamp(16px, 3vw, 36px);padding-bottom:clamp(8px, 2vw, 20px);}
-.logo {display:inline-block;text-decoration:none;font-family:var(--display);font-size:clamp(4.2rem, 15.5vw, 12rem);line-height:0.86;letter-spacing:-0.01em;color:var(--blue);}
-/* The one loud thing: a misregistered second ink pass */
-.logo span {position:relative;display:inline-block;}
-.logo span::after {content:attr(data-ink);position:absolute;left:0;top:0;color:var(--pink);mix-blend-mode:multiply;transform:translate(0.045em, 0.03em);pointer-events:none;}
-@media (prefers-reduced-motion:no-preference) {
-    .logo span::after {animation:register 900ms cubic-bezier(.2,.8,.2,1) 150ms both;}
-    @keyframes register {from {transform:translate(0.22em, -0.08em);opacity:0;} to {transform:translate(0.045em, 0.03em);opacity:1;}}
-}
+.logo {display:block;max-width:1290px;text-decoration:none;}
+.logo img {display:block;width:100%;height:auto;}
+@media (max-width:700px) {.logo {max-width:300px;}}
 .tagline {margin:12px 0 0;font-style:italic;font-size:clamp(1.05rem, 1.6vw, 1.3rem);max-width:34em;}
 
 .nav {display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:var(--rule);border-bottom:var(--rule);padding-top:0;padding-bottom:0;}

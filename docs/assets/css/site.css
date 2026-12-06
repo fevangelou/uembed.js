@@ -74,7 +74,7 @@ pre .b {color:var(--pink);font-weight:700;} /* braces */
 .site-header {background:var(--yellow);}
 .site-header .wrap {display:flex;align-items:center;gap:24px;padding-top:18px;padding-bottom:18px;}
 .brand {display:inline-flex;flex:none;color:var(--ink);}
-.brand svg {height:46px;width:auto;display:block;}
+.brand svg, .brand img {height:46px;width:auto;display:block;}
 .nav {display:flex;gap:4px 26px;flex-wrap:wrap;margin:0 0 0 auto;padding:0;list-style:none;font-weight:700;}
 .nav a {text-decoration:none;padding:6px 0;}
 .nav a:hover {text-decoration:underline;text-decoration-color:var(--pink);}
@@ -96,7 +96,7 @@ pre .b {color:var(--pink);font-weight:700;} /* braces */
     .menu ul {list-style:none;margin:10px 0 0;padding:0;font-weight:800;font-size:1.4rem;}
     .menu li a {display:block;padding:10px 0;border-top:2px solid var(--ink);text-decoration:none;}
 }
-@media (max-width:520px) {.brand svg {height:38px;} .social a {width:34px;height:34px;}}
+@media (max-width:520px) {.brand svg, .brand img {height:38px;} .social a {width:34px;height:34px;}}
 
 /* ------------------------------------------------------------------
  * Hero
@@ -292,7 +292,7 @@ td .muted {color:var(--mute);}
 /* Footer */
 .site-footer {background:var(--yellow);padding:clamp(48px, 6vw, 80px) 0 32px;}
 .footer-grid {display:grid;grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr) auto;gap:32px clamp(32px, 5vw, 72px);align-items:start;}
-.footer-grid .brand svg {height:58px;}
+.footer-grid .brand svg, .footer-grid .brand img {height:58px;}
 .footer-grid h4 {margin-bottom:10px;}
 .footer-grid ul {list-style:none;margin:0;padding:0;}
 .footer-grid li {margin-bottom:6px;}

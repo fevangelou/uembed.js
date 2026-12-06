@@ -78,8 +78,9 @@
         }
         </script>
 
+        <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
         <link rel="preload" href="static/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="stylesheet" href="static/css/site.css?t=20261207_0017" />
+        <link rel="stylesheet" href="static/css/site.css?t=20261207_0028" />
     </head>
     <body id="top">
         <a class="skip" href="#main">Skip to the stories</a>
@@ -96,7 +97,12 @@
                 </ul>
             </div>
             <div class="wrap brand">
-                <a class="logo" href="#top" aria-label="Mostly Feedback, home"><span data-ink="Mostly Feedback">Mostly Feedback</span></a>
+                <a class="logo" href="#top" aria-label="Mostly Feedback, home">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="static/img/mostly-feedback-logo-stacked.svg" />
+                        <img src="static/img/mostly-feedback-logo.svg" alt="Mostly Feedback" width="675" height="104" />
+                    </picture>
+                </a>
                 <p class="tagline">Rock news, reviews and other noise. Started in a garage. Never really left.</p>
             </div>
             <nav class="wrap nav" aria-label="Sections">
