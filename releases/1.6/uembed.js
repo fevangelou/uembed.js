@@ -1,0 +1,434 @@
+/**
+ * @version     1.6 (2023.04.26)
+ * @package     uEmbed.js
+ * @author      Fotis Evangelou
+ * @url         https://nuevvo.com
+ * @copyright   Copyright (c) 2018 - 2023 Nuevvo Webware P.C. All rights reserved.
+ * @license     Commercial
+ */
+
+var uEmbed = {
+    timestamp: '20230426',
+    timestampDev: function() {
+        var d = new Date();
+        var month = ((d.getMonth() + 1) < 10 ? '0' + (d.getMonth() + 1) : (d.getMonth() + 1));
+        var timestamp = d.getFullYear() + '' + month + '' + d.getDate() + '' + d.getHours() + '' + d.getMinutes();
+        return timestamp;
+    },
+    cssFile: function() {
+        var uEmbedPath, uEmbedCSSPath;
+        if (this.jsFile().file == 'uembed.js') {
+            uEmbedPath = this.jsFile().path.split('/uembed.js')[0];
+            uEmbedCSSPath = uEmbedPath + '/uembed.css?t=' + uEmbed.timestamp;
+        }
+        if (this.jsFile().file == 'uembed_dev.js') {
+            uEmbedPath = this.jsFile().path.split('/uembed_dev.js')[0];
+            uEmbedCSSPath = uEmbedPath + '/uembed_dev.css?t=' + uEmbed.timestampDev();
+        }
+        return uEmbedCSSPath;
+    },
+    jsFile: function() {
+        var scripts = document.getElementsByTagName('script');
+        for (var i = 0; i < scripts.length; i++) {
+            var scriptSrc = scripts[i].src;
+            if (scriptSrc.indexOf('/uembed.js') > 0) {
+                return {
+                    file: 'uembed.js',
+                    path: scriptSrc
+                };
+            }
+            if (scriptSrc.indexOf('/uembed_dev.js') > 0) {
+                return {
+                    file: 'uembed_dev.js',
+                    path: scriptSrc
+                };
+            }
+        }
+    },
+    getVars: function(targetScript, varName) {
+        var scriptSrc = this.jsFile().path;
+        if (scriptSrc.indexOf(targetScript) >= 0) {
+            varName = varName.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
+            var re = new RegExp("[\\?&]" + varName + "=([^&#]*)");
+            var parsedVariables = re.exec(scriptSrc);
+            if (parsedVariables !== null) {
+                return parsedVariables[1];
+            }
+        }
+    },
+    trim: function(str) {
+        return str.replace(/^\s+|\s+$/g, '');
+    },
+    escRegExp: function(str) {
+        return str.replace(/\$/g, "\\$");
+    },
+    htmlentities: function(str) {
+        return str.replace(/&amp;/g, "&").replace(/&/g, "&amp;").replace(/>/g, "&gt;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    },
+    cleanupComments: function(str) {
+        var mc = [];
+        var fc = new RegExp("<!--([\\s\\S]+?)-->", "gm");
+        mc = fc.exec(str);
+        var mcl = mc.length;
+        if (mcl > 0) {
+            for (var i = 0; i < mcl; i++) {
+                str = str.replace(mc[i], '');
+            }
+        }
+        return str;
+    },
+    hash: function(str) {
+        var h = 0,
+            sl = str.length;
+        for (var i = 0; i < sl; i++) {
+            h += str.charCodeAt(i);
+        }
+        return h;
+    },
+    scriptQueue: [],
+    getRemoteScript: function(url) {
+        var sUrl;
+        var s = document.createElement('script');
+        if (typeof url === "string") {
+            sUrl = url;
+        } else {
+            sUrl = url.src;
+            if (url.async) {
+                s.setAttribute('async', url.async);
+            }
+            if (url.charset) {
+                s.setAttribute('charset', url.charset);
+            }
+            if (url.crossorigin) {
+                s.setAttribute('crossorigin', url.crossorigin);
+            }
+            if (url.nonce) {
+                s.setAttribute('nonce', url.nonce);
+            }
+        }
+        s.setAttribute('src', sUrl);
+        return s;
+    },
+    afterLoadScript: function(url) {
+        var urlParams, sUrl;
+        if (typeof url === "string") {
+            urlParams = url;
+            sUrl = url;
+        } else {
+            urlParams = JSON.parse(JSON.stringify(url));
+            sUrl = urlParams.src;
+        }
+        var s = this.getRemoteScript(urlParams);
+        if (!uEmbed.scriptQueue.includes(s)) {
+            uEmbed.scriptQueue.push(s);
+        }
+    },
+    embed: function(el) {
+        var uEmbedCallback = el.callback;
+        var tempId = Math.floor(Math.random() * 1000) + 1;
+        var responseContainer = [];
+        window[uEmbedCallback] = function(response) {
+            responseContainer.tempId = [response];
+        };
+        var remoteScript = this.getRemoteScript(el.url);
+        var head = document.getElementsByTagName('head')[0];
+        var b = document.getElementsByTagName('body')[0];
+        b.appendChild(remoteScript);
+        remoteScript.addEventListener('load', function() {
+            var json = responseContainer.tempId[0];
+            var themeVarsArray = el.themeVars.split(',');
+            var countVars = themeVarsArray.length;
+            for (var i = 0; i < countVars; i++) {
+                var jsonElem = themeVarsArray[i];
+                var find = new RegExp('{' + uEmbed.escRegExp(jsonElem) + '}', 'g');
+                var repl = eval('json.' + jsonElem);
+                // Flickr specific filter
+                if (repl == null && json.provider_name == "Flickr") {
+                    repl = json.thumbnail_url;
+                }
+                if (/_s.jpg/i.test(repl)) {
+                    repl = repl.replace(/_s\.jpg/g, '.jpg');
+                }
+                el.theme = el.theme.replace(find, repl);
+            }
+            document.getElementById(el.containerID).innerHTML = el.theme;
+            if (typeof el.afterLoad !== 'undefined') {
+                var afterLoadScript = el.afterLoad;
+                if (!document.querySelector('script[src="' + afterLoadScript + '"]')) {
+                    var s = uEmbed.getRemoteScript(afterLoadScript);
+                    b.appendChild(s);
+                }
+            }
+        });
+    },
+    load: function(el) {
+        var re, lb, rb;
+        switch (el.brackets) {
+            case 'square':
+                re = /\[([^\]]+)\]/g;
+                lb = '[';
+                rb = ']';
+                break;
+            case 'parentheses':
+                re = /\(([^\)]+)\)/g;
+                lb = '(';
+                rb = ')';
+                break;
+            case 'curly':
+            default:
+                re = /{([^}]+)}/g;
+                lb = '{';
+                rb = '}';
+                break;
+        }
+        if (el.responsive == 1) {
+            // Append CSS
+            var uEmbedCSS = document.createElement('link');
+            uEmbedCSS.setAttribute('type', 'text/css');
+            uEmbedCSS.setAttribute('rel', 'stylesheet');
+            uEmbedCSS.setAttribute('href', this.cssFile());
+            var head = document.getElementsByTagName('head')[0];
+            head.appendChild(uEmbedCSS);
+            // Redefine dimensions to the base minimum
+            el.width = 320;
+            el.height = 180;
+        }
+        var b = document.getElementsByTagName('body')[0];
+
+        // For Facebook ONLY
+        if (!document.getElementById('fb-root')) {
+            var fbroot = document.createElement('div');
+            fbroot.id = 'fb-root';
+            b.appendChild(fbroot);
+        }
+
+        if (el.context) {
+            if (document.querySelector('.' + el.context)) {
+                b = document.querySelector('.' + el.context);
+            }
+        }
+
+        // Loop through any uEmbed tags
+        var counter = 1;
+        var matches = b.innerHTML.matchAll(re); // Works on browsers released in 2019 or later (=no IE support)
+        for (const match of matches) {
+            var mediaURL = this.trim(match[1]).replace(/\s+/g, '');
+            var repElem = lb + match[1] + rb;
+            var containerID = 'uEmbedContainerID' + counter;
+            var callback = 'uEmbedCB' + counter;
+            // Fix URLs without the http or https protocol
+            if (mediaURL.indexOf("http") != 0) {
+                mediaURL = 'https://' + mediaURL;
+            }
+            // Initialize some variables
+            var mediaID = '',
+                mediaUrlParts = '',
+                mediaUser = '',
+                repHTML = '',
+                repEmbed = '',
+                repScript = '';
+
+            /* MOST POPULAR
+            ------------------------------------------------ */
+            // Facebook
+            if (/facebook.com/i.test(mediaURL)) {
+                // Videos
+                if (/\/videos\//i.test(mediaURL) || /\/reel\//i.test(mediaURL) || /facebook.com\/watch/i.test(mediaURL)) {
+                    if (/\/videos\//i.test(mediaURL)) {
+                        mediaID = mediaURL.split('/videos/')[1];
+                        if (mediaID.indexOf('?') > 0) {
+                            mediaID = mediaID.split('?')[0];
+                        }
+                        if (mediaID.slice(-1) == '/') {
+                            mediaID = mediaID.replace('/', '');
+                        }
+                    } else if (/\/reel\//i.test(mediaURL)) {
+                        mediaID = mediaURL.split('/reel/')[1];
+                        if (mediaID.indexOf('?') > 0) {
+                            mediaID = mediaID.split('?')[0];
+                        }
+                    } else {
+                        mediaID = mediaURL.replace(/(.*)facebook.com\/(.*)\?v\=(.*)/i, '$3');
+                        if (mediaID.indexOf('&') > 0) {
+                            mediaID = mediaID.split('&')[0];
+                        }
+                    }
+                    repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsVideo"><iframe src="https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/watch?v=' + mediaID) + '&show_text=0&width=1400&height=900" width="' + el.width + '" height="' + el.height + '" allowTransparency="true" frameborder="0"></iframe></div>';
+                }
+                // Posts
+                else {
+                    repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric"><div class="fb-post" data-href="' + mediaURL + '" data-show-text="false"><blockquote cite="' + mediaURL + '8" class="fb-xfbml-parse-ignore">Posted on <a href="' + mediaURL + '">Facebook</a></blockquote></div></div>';
+                    repScript = {
+                        src: 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v16.0',
+                        crossorigin: 'anonymous',
+                        nonce: 'W2M8h83A'
+                    };
+                }
+            }
+            // Instagram
+            else if (/instagram.com/i.test(mediaURL)) {
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric" style="width:100%;max-width:658px;min-width:326px;margin:auto;"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="' + mediaURL + '" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:658px;min-width:326px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px);"></blockquote></div>';
+                repScript = 'https://www.instagram.com/embed.js';
+            }
+            // TikTok
+            else if (/tiktok.com/i.test(mediaURL)) {
+                if (mediaURL.indexOf('?') > 0) {
+                    mediaURL = mediaURL.split('?')[0];
+                }
+                mediaUrlParts = mediaURL.split('/');
+                mediaUser = mediaUrlParts[3];
+                mediaID = mediaUrlParts.slice(-1);
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric" style="width:100%;max-width:605px;min-width:325px;margin:auto;"><blockquote class="tiktok-embed" cite="' + mediaURL + '" data-video-id="' + mediaID + '" style="max-width:605px;min-width:325px;"><section><a target="_blank" title="' + mediaUser + '" href="https://www.tiktok.com/' + mediaUser + '?refer=embed">' + mediaUser + '</a></section></blockquote></div>';
+                repScript = 'https://www.tiktok.com/embed.js';
+            }
+            // Twitter
+            else if (/\/\/twitter.com\/(.*)\/status\//i.test(mediaURL)) {
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric">' + mediaURL + '</div>';
+                repEmbed = {
+                    url: 'https://api.twitter.com/1/statuses/oembed.json?url=' + mediaURL + '&omit_script=true&callback=' + callback,
+                    callback: callback,
+                    containerID: containerID,
+                    theme: '{html}',
+                    themeVars: 'html',
+                    afterLoad: {
+                        src: 'https://platform.twitter.com/widgets.js',
+                        async: 'true',
+                        charset: 'utf-8'
+                    }
+                };
+            }
+            // YouTube
+            if (/youtube.com/i.test(mediaURL)) {
+                mediaID = mediaURL.replace(/(.*)youtube.com\/watch\?v\=(.*)/i, '$2');
+                mediaID = mediaID.split('&')[0];
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsVideo"><iframe width="' + el.width + '" height="' + el.height + '" src="https://www.youtube.com/embed/' + mediaID + '?fs=1&wmode=transparent" frameborder="0" allowfullscreen></iframe></div>';
+            }
+            // YouTube (short URL version)
+            else if (/youtu.be/i.test(mediaURL)) {
+                mediaID = mediaURL.replace(/(.*)youtu.be\/(.*)/i, '$2');
+                mediaID = mediaID.split('&')[0];
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsVideo"><iframe width="' + el.width + '" height="' + el.height + '" src="https://www.youtube.com/embed/' + mediaID + '?fs=1&wmode=transparent" frameborder="0" allowfullscreen></iframe></div>';
+            }
+
+            /* EVERYTHING ELSE
+            ------------------------------------------------ */
+            // Dailymotion
+            else if (/dailymotion.com/i.test(mediaURL)) {
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsVideo">' + mediaURL + '</div>';
+                repEmbed = {
+                    url: 'https://www.dailymotion.com/services/oembed?format=json&url=' + mediaURL + '&maxwidth=' + el.width + '&maxheight=' + el.height + '&wmode=transparent&callback=' + callback,
+                    callback: callback,
+                    containerID: containerID,
+                    theme: '{html}<a class="embedHasLink" href="' + mediaURL + '" target="_blank"><span class="embedHasCaption">{title}</span></a>',
+                    themeVars: 'html,title'
+                };
+            }
+            // Flickr
+            else if (/flickr.com/i.test(mediaURL)) {
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsImage">' + mediaURL + '</div>';
+                repEmbed = {
+                    url: 'https://www.flickr.com/services/oembed/?format=json&jsoncallback=' + callback + '&url=' + mediaURL,
+                    callback: callback,
+                    containerID: containerID,
+                    theme: '<a class="embedHasLink" title="' + uEmbed.htmlentities('{title}') + '" href="' + mediaURL + '" target="_blank"><img width="' + el.width + '" height="auto" src="{url}" alt="' + uEmbed.htmlentities('{title}') + '" /><span class="embedHasCaption">{title}</span></a>',
+                    themeVars: 'title,url'
+                };
+            }
+            // Giphy
+            else if (/giphy.com/i.test(mediaURL)) {
+                mediaID = mediaURL.replace(/(.*)giphy.com\/(.*)/i, '$2');
+                mediaID = mediaID.split("-");
+                mediaID = mediaID[mediaID.length - 1];
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric"><iframe src="https://giphy.com/embed/' + mediaID + '" frameBorder="0" class="giphy-embed" width="' + el.width + '" height="' + el.height + '" allowFullScreen></iframe></div>';
+            }
+            // imgur.com (pics & albums)
+            else if (/imgur.com/i.test(mediaURL)) {
+                if (mediaURL.indexOf('?') > 0) {
+                    mediaURL = mediaURL.split('?')[0];
+                }
+                mediaUrlParts = mediaURL.split('/');
+                mediaID = mediaUrlParts.slice(-1);
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric"><blockquote class="imgur-embed-pub" lang="en" data-id="a/' + mediaID + '"><a href="//imgur.com/a/' + mediaID + '">Post on imgur.com</a></blockquote></div>';
+                repScript = {
+                    src: 'https://s.imgur.com/min/embed.js',
+                    charset: 'utf-8'
+                };
+            }
+            // SoundCloud
+            else if (/soundcloud.com/i.test(mediaURL)) {
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsAudio">' + mediaURL + '</div>';
+                repEmbed = {
+                    url: 'https://soundcloud.com/oembed?format=js&iframe=true&url=' + mediaURL + '&maxwidth=' + el.width + '&maxheight=166&callback=' + callback,
+                    callback: callback,
+                    containerID: containerID,
+                    theme: '{html}<a class="embedHasLink" href="' + mediaURL + '" target="_blank"><span class="embedHasCaption">{title}</span></a>',
+                    themeVars: 'html,title'
+                };
+            }
+            // Tenor
+            else if (/tenor.com/i.test(mediaURL)) {
+                if (mediaURL.indexOf('?') > 0) {
+                    mediaURL = mediaURL.split('?')[0];
+                }
+                mediaUrlParts = mediaURL.split('-');
+                mediaID = mediaUrlParts.slice(-1);
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsGeneric"><div class="tenor-gif-embed" data-postid="' + mediaID + '" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="' + mediaURL + '">GIF hosted on Tenor</a></div></div>';
+                repScript = 'https://tenor.com/embed.js';
+            }
+            // Vimeo
+            else if (/vimeo.com/i.test(mediaURL)) {
+                // Example endpoint: https://vimeo.com/api/oembed.json?url=https://vimeo.com/12887451
+                repHTML = '<div id="' + containerID + '" class="' + el.containerClass + ' embedIsVideo">' + mediaURL + '</div>';
+                repEmbed = {
+                    url: 'https://vimeo.com/api/oembed.json?url=' + mediaURL + '&width=' + el.width + '&height=' + el.height + '&callback=' + callback,
+                    callback: callback,
+                    containerID: containerID,
+                    theme: '{html}<a class="embedHasLink" href="' + mediaURL + '" target="_blank"><span class="embedHasCaption">{title}</span></a>',
+                    themeVars: 'html,title'
+                };
+            }
+            if (repHTML) {
+                if (repEmbed) {
+                    uEmbed.embed(repEmbed);
+                }
+                if (repScript) {
+                    uEmbed.afterLoadScript(repScript);
+                }
+                b.innerHTML = b.innerHTML.replace(repElem, repHTML);
+                console.info('uEmbed triggered for: ' + mediaURL);
+                counter++;
+            }
+        }
+        for (var j = 0; j < uEmbed.scriptQueue.length; j++) {
+            b.appendChild(uEmbed.scriptQueue[j]);
+        }
+    }
+};
+
+(function() {
+    // Init
+    var uEmbedFilename = uEmbed.jsFile().file;
+
+    var mResponsive = uEmbed.getVars(uEmbedFilename, 'r');
+    var mWidth = uEmbed.getVars(uEmbedFilename, 'w');
+    var mHeight = uEmbed.getVars(uEmbedFilename, 'h');
+    var mClass = uEmbed.getVars(uEmbedFilename, 'c');
+    var mBrackets = uEmbed.getVars(uEmbedFilename, 'b');
+    var mContext = uEmbed.getVars(uEmbedFilename, 'context');
+
+    if (typeof mResponsive === 'undefined') mResponsive = 1;
+    if (typeof mWidth === 'undefined') mWidth = 320;
+    if (typeof mHeight === 'undefined') mHeight = mWidth * (9 / 14);
+    if (typeof mClass === 'undefined') mClass = 'uEmbedContainer';
+    if (typeof mBrackets === 'undefined') mBrackets = 'curly';
+    if (typeof mContext === 'undefined') mContext = '';
+
+    uEmbed.load({
+        'width': mWidth,
+        'height': mHeight,
+        'containerClass': mClass,
+        'brackets': mBrackets,
+        'responsive': mResponsive,
+        'context': mContext
+    });
+})();

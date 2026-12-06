@@ -1,0 +1,32 @@
+/**
+ * @version     1.3 (2023.04.08)
+ * @package     uEmbed.js
+ * @author      Fotis Evangelou
+ * @url         https://nuevvo.com
+ * @copyright   Copyright (c) 2018 - 2023 Nuevvo Webware P.C. All rights reserved.
+ * @license     Commercial
+ */
+
+.uEmbedContainer {display:block;clear:both;margin:0 auto;padding:0;}
+.uEmbedVideoContainer,
+.uEmbedMediaContainer,
+.uEmbedImageContainer {width:100%;position:relative;padding:0;padding:0 0 56%}
+.uEmbedVideoContainer iframe,
+.uEmbedVideoContainer object,
+.uEmbedVideoContainer embed,
+.uEmbedMediaContainer iframe {position:absolute;top:0;left:0;min-width:320px;width:100%;height:100%}
+.uEmbedAudioContainer iframe,
+.uEmbedAudioContainer object,
+.uEmbedAudioContainer embed {min-width:320px;width:100%}
+.uEmbedImageContainer img {min-width:320px;width:100%;height:auto;display:block}
+.uEmbedVideoContainer br,
+.uEmbedAudioContainer br,
+.uEmbedImageContainer br {display:none}
+.uEmbedVideoCaption,.uEmbedAudioCaption {display:none;visibility:hidden}
+.uEmbedImageLink {position:relative;display:block}
+.uEmbedImageLink span {display:block;position:absolute;right:0;bottom:4%;background:#000;opacity:.8;padding:10px}
+.uEmbedMiscContainer {}
+
+/* Exceptions/Overrides */
+.uEmbedContainer twitterwidget,
+.uEmbedContainer .twitter-tweet {margin-left:auto;margin-right:auto;}
