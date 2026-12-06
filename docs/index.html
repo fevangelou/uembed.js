@@ -8,7 +8,9 @@
         <meta name="theme-color" content="#ffe800" />
         <meta property="og:title" content="uEmbed.js: paste a link, get a responsive embed" />
         <meta property="og:description" content="Editors paste a URL. uEmbed.js turns it into a responsive embed. One script tag, 14 providers, no dependencies." />
-        <meta property="og:image" content="https://fevangelou.github.io/uembed.js/assets/img/og-image.jpg" />
+        <meta property="og:image" content="https://uembed.nuevvo.com/assets/img/og-image.jpg" />
+        <link rel="canonical" href="https://uembed.nuevvo.com/" />
+        <meta property="og:url" content="https://uembed.nuevvo.com/" />
         <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
         <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="assets/css/site.css" />
@@ -56,7 +58,7 @@
                         </div>
                         <p class="lede">uEmbed.js turns plain media links in your content into responsive embeds. YouTube, Vimeo, Instagram, X, TikTok, Spotify and eight more. No HTML for your editors, one script tag for you.</p>
                         <div class="install-line">
-                            <pre><code id="cdn-line"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://fevangelou.github.io/uembed.js/releases/2.0/uembed.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+                            <pre><code id="cdn-line"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://uembed.nuevvo.com/releases/2.0/uembed.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
                             <button class="copy" type="button" data-copy="cdn-line"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clipboard"></use></svg><span>Copy</span></button>
                         </div>
                         <div class="cta-row">
@@ -135,7 +137,7 @@
                         <article class="feature wide ink">
                             <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plugin"></use></svg></span>
                             <h3>One script tag. That's the whole integration.</h3>
-                            <p>uEmbed.js loads its own stylesheet, works on rendered HTML from any CMS (WordPress, Joomla, Drupal, a static site, your own), and needs no build step or dependencies. About 11 KB gzipped, plus 1.4 KB of CSS.</p>
+                            <p>uEmbed.js loads its own stylesheet, works on rendered HTML from any CMS (WordPress, Joomla, Drupal, a static site, your own), and needs no build step or dependencies. About 11 KB gzipped, plus 1.4 KB of CSS. Free and open source under the MIT License.</p>
                         </article>
                         <article class="feature yellow">
                             <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone-fill"></use></svg></span>
@@ -216,9 +218,9 @@
                         <li>
                             <div>
                                 <h3>Add the script before <code>&lt;/body&gt;</code></h3>
-                                <p>Use the copy served from GitHub Pages, pinned to version 2.0:</p>
+                                <p>Use the hosted copy, pinned to version 2.0:</p>
                                 <div class="code">
-                                    <pre><code id="step-1"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://fevangelou.github.io/uembed.js/releases/2.0/uembed.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+                                    <pre><code id="step-1"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://uembed.nuevvo.com/releases/2.0/uembed.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
                                     <button class="copy" type="button" data-copy="step-1"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clipboard"></use></svg><span>Copy</span></button>
                                 </div>
                                 <p>Or host it yourself: put <code>uembed.js</code> and <code>uembed.css</code> in the same folder. The script finds its stylesheet next to it.</p>
@@ -330,21 +332,22 @@
 
                             <div class="ref-block" id="ref-options">
                                 <h3>Options</h3>
-                                <p>Add options as parameters on the script's URL, for example <code>uembed.js?context=article-body&amp;b=square</code>. In order of how often you'll need them:</p>
+                                <p>Add options as parameters on the script's URL, for example <code>uembed.js?context=article-body&amp;b=square</code>. Booleans take <code>0</code> (off) or <code>1</code> (on). In order of how often you'll need them:</p>
                                 <div class="table-wrap">
-                                    <table>
-                                        <thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead>
+                                    <table class="options">
+                                        <thead><tr><th>Parameter</th><th>Type</th><th>Values</th><th>Default</th><th>Description</th></tr></thead>
                                         <tbody>
-                                            <tr><td data-label="Parameter"><code>context</code></td><td data-label="Default" class="muted">whole <code>&lt;body&gt;</code></td><td data-label="What it does">CSS class of the element(s) to scan, e.g. <code>context=article-body</code>. Every element with that class is scanned.</td></tr>
-                                            <tr><td data-label="Parameter"><code>bare=0</code></td><td data-label="Default" class="muted">on</td><td data-label="What it does">Only convert links in brackets. By default a supported link alone on its line converts too.</td></tr>
-                                            <tr><td data-label="Parameter"><code>mode</code></td><td data-label="Default" class="muted"><code>dom</code></td><td data-label="What it does"><code>dom</code> replaces only the link itself and leaves the rest of the page untouched. <code>block</code> rewrites only the paragraphs that contain a link. <code>html</code> rewrites the whole context at once, as 1.x did, which removes other scripts' event handlers and widgets in it.</td></tr>
-                                            <tr><td data-label="Parameter"><code>watch=1</code></td><td data-label="Default" class="muted">off</td><td data-label="What it does">With <code>mode=dom</code>, also convert links added to the page later (AJAX, infinite scroll, comments).</td></tr>
-                                            <tr><td data-label="Parameter"><code>b</code></td><td data-label="Default" class="muted"><code>curly</code></td><td data-label="What it does">Brackets to look for: <code>curly</code>, <code>square</code> or <code>parentheses</code>.</td></tr>
-                                            <tr><td data-label="Parameter"><code>dm</code></td><td data-label="Default" class="muted">none</td><td data-label="What it does">Your Dailymotion Player ID, from Dailymotion Studio. Dailymotion has required one since September 2026. Without it, Dailymotion links show a thumbnail that opens the video on Dailymotion.</td></tr>
-                                            <tr><td data-label="Parameter"><code>r=0</code></td><td data-label="Default" class="muted">on</td><td data-label="What it does">Turn off responsive mode and the stylesheet, and use fixed sizes instead.</td></tr>
-                                            <tr><td data-label="Parameter"><code>w</code>, <code>h</code></td><td data-label="Default" class="muted">320, 206</td><td data-label="What it does">Embed width and height in pixels, used with <code>r=0</code>.</td></tr>
-                                            <tr><td data-label="Parameter"><code>c</code></td><td data-label="Default" class="muted"><code>uEmbedContainer</code></td><td data-label="What it does">CSS class for the element that wraps each embed.</td></tr>
-                                            <tr><td data-label="Parameter"><code>dev=1</code></td><td data-label="Default" class="muted">off</td><td data-label="What it does">Skip the browser cache for the stylesheet and log each conversion to the console.</td></tr>
+                                            <tr><td data-label="Parameter"><code>context</code></td><td data-label="Type">string</td><td data-label="Values">CSS class name</td><td data-label="Default" class="muted">whole <code>&lt;body&gt;</code></td><td data-label="Description">Element(s) to scan: every element with this class.</td></tr>
+                                            <tr><td data-label="Parameter"><code>bare</code></td><td data-label="Type">boolean</td><td data-label="Values"><code>0</code> | <code>1</code></td><td data-label="Default" class="muted"><code>1</code></td><td data-label="Description">Also convert a supported link that sits alone on its line, without brackets.</td></tr>
+                                            <tr><td data-label="Parameter"><code>mode</code></td><td data-label="Type">string</td><td data-label="Values"><code>dom</code> | <code>block</code> | <code>html</code></td><td data-label="Default" class="muted"><code>dom</code></td><td data-label="Description">How the page is changed. <code>dom</code> replaces only the link itself and leaves everything else untouched. <code>block</code> rewrites only the paragraphs that contain a link. <code>html</code> rewrites the whole context at once (the 1.x behaviour), which removes other scripts' event handlers and widgets in it.</td></tr>
+                                            <tr><td data-label="Parameter"><code>watch</code></td><td data-label="Type">boolean</td><td data-label="Values"><code>0</code> | <code>1</code></td><td data-label="Default" class="muted"><code>0</code></td><td data-label="Description">With <code>mode=dom</code>, also convert links added later (AJAX, infinite scroll, comments).</td></tr>
+                                            <tr><td data-label="Parameter"><code>b</code></td><td data-label="Type">string</td><td data-label="Values"><code>curly</code> | <code>square</code> | <code>parentheses</code></td><td data-label="Default" class="muted"><code>curly</code></td><td data-label="Description">Brackets that mark a link for embedding.</td></tr>
+                                            <tr><td data-label="Parameter"><code>dm</code></td><td data-label="Type">string</td><td data-label="Values">Dailymotion Player ID</td><td data-label="Default" class="muted">none</td><td data-label="Description">Your Player ID from Dailymotion Studio, required by Dailymotion since September 2026. Without it, Dailymotion links show a thumbnail that opens the video on Dailymotion.</td></tr>
+                                            <tr><td data-label="Parameter"><code>r</code></td><td data-label="Type">boolean</td><td data-label="Values"><code>0</code> | <code>1</code></td><td data-label="Default" class="muted"><code>1</code></td><td data-label="Description">Responsive mode, with the auto-loaded stylesheet. With <code>0</code>, embeds use the fixed <code>w</code> and <code>h</code>.</td></tr>
+                                            <tr><td data-label="Parameter"><code>w</code></td><td data-label="Type">integer</td><td data-label="Values">pixels</td><td data-label="Default" class="muted"><code>320</code></td><td data-label="Description">Embed width when <code>r=0</code>.</td></tr>
+                                            <tr><td data-label="Parameter"><code>h</code></td><td data-label="Type">integer</td><td data-label="Values">pixels</td><td data-label="Default" class="muted"><code>w</code> × 9/14 (<code>206</code>)</td><td data-label="Description">Embed height when <code>r=0</code>.</td></tr>
+                                            <tr><td data-label="Parameter"><code>c</code></td><td data-label="Type">string</td><td data-label="Values">CSS class name</td><td data-label="Default" class="muted"><code>uEmbedContainer</code></td><td data-label="Description">Class of the element that wraps each embed.</td></tr>
+                                            <tr><td data-label="Parameter"><code>dev</code></td><td data-label="Type">boolean</td><td data-label="Values"><code>0</code> | <code>1</code></td><td data-label="Default" class="muted"><code>0</code></td><td data-label="Description">Skip the browser cache for the stylesheet and log each conversion to the console.</td></tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -359,7 +362,7 @@
                                         <tbody>
                                             <tr><td data-label="Provider">YouTube</td><td data-label="Links that work"><code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code>, <code>/shorts/…</code>, <code>/live/…</code>, <code>/embed/…</code>, youtube-nocookie.com</td><td data-label="Notes">Shorts embed vertically. A <code>t=</code> or <code>start=</code> time (<code>157</code>, <code>2m37s</code>) becomes the start position.</td></tr>
                                             <tr><td data-label="Provider">Vimeo</td><td data-label="Links that work"><code>vimeo.com/…</code></td><td data-label="Notes">Via Vimeo's oEmbed, with the title as a caption.</td></tr>
-                                            <tr><td data-label="Provider">Dailymotion</td><td data-label="Links that work"><code>dailymotion.com/video/…</code>, <code>dai.ly/…</code></td><td data-label="Notes">Needs <code>dm=</code> for the inline player, otherwise a thumbnail link.</td></tr>
+                                            <tr><td data-label="Provider">Dailymotion</td><td data-label="Links that work"><code>dailymotion.com/video/…</code>, <code>dai.ly/…</code></td><td data-label="Notes">Needs <code>dm</code> for the inline player, otherwise a thumbnail link.</td></tr>
                                             <tr><td data-label="Provider">Glomex</td><td data-label="Links that work"><code>exchange.glomex.com/video/v-…?integrationId=…</code></td><td data-label="Notes">Paste the oEmbed URL from your Glomex account.</td></tr>
                                             <tr><td data-label="Provider">Facebook</td><td data-label="Links that work">Posts: <code>facebook.com/…/posts/…</code>. Video: <code>/videos/…</code>, <code>/reel/…</code>, <code>/watch?v=…</code></td><td data-label="Notes">Posts use Facebook's SDK, video uses Facebook's player.</td></tr>
                                             <tr><td data-label="Provider">Instagram</td><td data-label="Links that work"><code>instagram.com/p/…</code></td><td data-label="Notes">Uses Instagram's embed script.</td></tr>
@@ -397,11 +400,11 @@ uEmbed.providers;  <span class="c">// the provider list</span></code></pre>
                                     <table>
                                         <thead><tr><th>Hook</th><th>Where</th></tr></thead>
                                         <tbody>
-                                            <tr><td data-label="Hook"><code>.uEmbedContainer</code></td><td data-label="Where">Every embed's wrapper (change it with <code>c=</code>)</td></tr>
+                                            <tr><td data-label="Hook"><code>.uEmbedContainer</code></td><td data-label="Where">Every embed's wrapper (change it with <code>c</code>)</td></tr>
                                             <tr><td data-label="Hook"><code>.embedIsVideo</code>, <code>.embedIsAudio</code>, <code>.embedIsImage</code>, <code>.embedIsGeneric</code></td><td data-label="Where">On the wrapper, by kind of media</td></tr>
                                             <tr><td data-label="Hook"><code>[data-uembed="youtube"]</code></td><td data-label="Where">On the wrapper, the provider's name: <code>youtube</code>, <code>vimeo</code>, <code>dailymotion</code>, <code>glomex</code>, <code>facebook</code>, <code>instagram</code>, <code>x</code>, <code>tiktok</code>, <code>spotify</code>, <code>soundcloud</code>, <code>flickr</code>, <code>giphy</code>, <code>tenor</code>, <code>imgur</code></td></tr>
                                             <tr><td data-label="Hook"><code>.mediaIsYouTubeShorts</code>, <code>.mediaIsTikTok</code>, <code>.mediaIsSpotify</code>, <code>.mediaIsGlomex</code></td><td data-label="Where">On the iframe, for players with their own shape</td></tr>
-                                            <tr><td data-label="Hook"><code>.uEmbedThumb</code></td><td data-label="Where">The thumbnail card that links out (Dailymotion without <code>dm=</code>)</td></tr>
+                                            <tr><td data-label="Hook"><code>.uEmbedThumb</code></td><td data-label="Where">The thumbnail card that links out (Dailymotion without <code>dm</code>)</td></tr>
                                             <tr><td data-label="Hook"><code>.uEmbedPlaceholder</code>, <code>.uEmbedNotLoaded</code></td><td data-label="Where">While an embed is loading, and if it fails</td></tr>
                                         </tbody>
                                     </table>
@@ -438,6 +441,7 @@ uEmbed.providers;  <span class="c">// the provider list</span></code></pre>
                                 <div>
                                     <h4>Faster and lighter on the page</h4>
                                     <ul>
+                                        <li>Now free and open source, under the MIT License.</li>
                                         <li>Rewritten in modern JavaScript. The only global is <code>window.uEmbed</code>.</li>
                                         <li>One pass and one write instead of rewriting the page once per embed: about 10 times faster on a long article, and earlier iframes no longer reload each time.</li>
                                         <li>Third-party scripts (X, Instagram, Facebook, imgur, Tenor) are loaded once, after the page is updated. Fixes X's script loading once per post.</li>
@@ -456,6 +460,7 @@ uEmbed.providers;  <span class="c">// the provider list</span></code></pre>
                                         <li>Links are matched by domain, so text like “vimeo.com” in brackets no longer counts as a link.</li>
                                         <li>The script's CSP <code>nonce</code> is passed to the scripts it adds. Facebook SDK updated to v26.0.</li>
                                         <li>The stylesheet path works from any folder and file name.</li>
+                                        <li><code>dev</code> takes <code>0</code> or <code>1</code> like the other switches (<code>dev=0</code> used to turn it on).</li>
                                     </ul>
                                 </div>
                             </div>
@@ -523,6 +528,7 @@ uEmbed.providers;  <span class="c">// the provider list</span></code></pre>
                             <li><a href="https://github.com/fevangelou/uembed.js">Source on GitHub</a></li>
                             <li><a href="#changelog">Changelog</a></li>
                             <li><a href="releases/2.0/uembed.js">Download uembed.js 2.0</a></li>
+                            <li><a href="https://github.com/fevangelou/uembed.js/blob/main/LICENSE">MIT License</a></li>
                         </ul>
                     </div>
                     <div>
@@ -535,7 +541,7 @@ uEmbed.providers;  <span class="c">// the provider list</span></code></pre>
                     </div>
                 </div>
                 <div class="colophon">
-                    <span>© 2018–2026 Nuevvo Webware P.C.</span>
+                    <span>© 2018–2026 Nuevvo Webware P.C. Released under the <a href="https://github.com/fevangelou/uembed.js/blob/main/LICENSE">MIT License</a>.</span>
                     <span>Hero photo: AC/DC, Buenos Aires 2009, by Ed Vill (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>). Fonts: Bricolage Grotesque, JetBrains Mono (OFL). Icons: <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> (MIT).</span>
                 </div>
             </div>

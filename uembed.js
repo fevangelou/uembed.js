@@ -3,33 +3,48 @@
  * @package     uEmbed.js
  * @author      Fotis Evangelou
  * @url         https://nuevvo.com
- * @copyright   Copyright (c) 2018 - 2026 Nuevvo Webware P.C. All rights reserved.
- * @license     Commercial
+ * @link        https://uembed.nuevvo.com
+ * @copyright   Copyright (c) 2018 - 2026 Nuevvo Webware P.C.
+ * @license     MIT (see LICENSE)
  *
- * Script parameters, in order of importance (append to the script's src, e.g. uembed.js?context=article&b=square):
- *   context=      CSS class of the element(s) to scan, e.g. context=article (default: the whole <body>)
- *   bare=0        only convert URLs in brackets. By default a supported URL that sits alone on its
- *                 own line (or a link whose text is that URL) is converted without brackets too.
- *   mode=         how the page is changed:
- *                   dom   (default) only the matched text/link nodes are replaced, no HTML is re-parsed.
- *                         Nothing else is touched, so other scripts' listeners and widgets survive.
- *                   block innerHTML rewrite of only the paragraphs/blocks that contain a match.
- *                         Everything else is untouched.
- *                   html  one innerHTML rewrite of each whole context (the 1.x behaviour). Every element
- *                         in the context is rebuilt, so other scripts' listeners and widgets are lost.
- *   watch=1       (mode=dom only) also convert content added to the context later, e.g. by AJAX or
- *                 infinite scroll (MutationObserver). Off by default.
- *   b=            brackets: curly (default) | square | parentheses
- *   r=0           disable responsive mode (and the auto-loaded CSS)
- *   w=, h=        base embed width/height, in pixels (used when r=0)
- *   c=            container CSS class (default: uEmbedContainer)
- *   dm=           your Dailymotion Player ID (created in Dailymotion Studio). Since September 2026
- *                 Dailymotion refuses embeds without one; without it, Dailymotion links become a
- *                 thumbnail card that opens the video on Dailymotion.
- *   dev=1         cache-bust the CSS and log each conversion to the console
+ * Parameters: append to the script's src, e.g. uembed.js?context=article-body&b=square
+ * Listed in order of importance. Booleans take 0 (off) or 1 (on).
+ *
+ *   Name     Type     Values                  Default            Description
+ *   -------  -------  ----------------------  -----------------  ------------------------------------------
+ *   context  string   CSS class name          (whole <body>)     Element(s) to scan: every element with
+ *                                                                this class.
+ *   bare     boolean  0 | 1                   1                  Also convert a supported URL that sits
+ *                                                                alone on its line (or a link whose text
+ *                                                                is that URL), without brackets.
+ *   mode     string   dom | block | html      dom                How the page is changed:
+ *                                                                dom: only the matched text/link nodes are
+ *                                                                replaced, nothing is re-parsed, so other
+ *                                                                scripts' listeners and widgets survive.
+ *                                                                block: innerHTML rewrite of only the blocks
+ *                                                                that contain a match.
+ *                                                                html: innerHTML rewrite of each whole
+ *                                                                context (the 1.x behaviour).
+ *   watch    boolean  0 | 1                   0                  With mode=dom, also convert content added
+ *                                                                later (AJAX, infinite scroll), using a
+ *                                                                MutationObserver.
+ *   b        string   curly | square |        curly              Brackets that mark a URL for embedding.
+ *                     parentheses
+ *   dm       string   Dailymotion Player ID   (none)             Required by Dailymotion since September
+ *                                                                2026. Without it, Dailymotion links become
+ *                                                                a thumbnail card linking to the video.
+ *   r        boolean  0 | 1                   1                  Responsive mode, with the auto-loaded CSS.
+ *   w        integer  pixels                  320                Embed width when r=0.
+ *   h        integer  pixels                  w × 9/14 (206)     Embed height when r=0.
+ *   c        string   CSS class name          uEmbedContainer    Class of the element wrapping each embed.
+ *   dev      boolean  0 | 1                   0                  Cache-bust the CSS and log each conversion
+ *                                                                to the console.
  *
  * Public API:
- *   uEmbed.init(target?)   scan a selector, element or NodeList (default: the configured context)
+ *   uEmbed.init(target?)   scan a selector, element or NodeList (default: the configured context);
+ *                          returns the number of embeds created
+ *   uEmbed.version, uEmbed.config, uEmbed.providers
+ *   'uembedLoaded' event on document, after the first pass
  */
 
 (() => {
@@ -55,7 +70,7 @@
         bare: qs.get('bare') !== '0',
         mode: ['html', 'block', 'dom'].includes(qs.get('mode')) ? qs.get('mode') : 'dom',
         watch: qs.get('watch') === '1',
-        dev: !!qs.get('dev'),
+        dev: qs.get('dev') === '1',
         dmPlayer: /^[a-z0-9]+$/i.test(qs.get('dm') || '') ? qs.get('dm') : '',
         nonce: (self && self.nonce) || ''
     };

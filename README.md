@@ -3,7 +3,7 @@
 <p align="center"><strong>Paste a link. Get the embed.</strong><br>
 uEmbed.js turns plain media links in your content into responsive embeds.</p>
 
-<p align="center"><a href="https://fevangelou.github.io/uembed.js/">Website</a> · <a href="https://fevangelou.github.io/uembed.js/demo/">Demo site</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><a href="https://uembed.nuevvo.com/">Website</a> · <a href="https://uembed.nuevvo.com/demo/">Demo site</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT License</a></p>
 
 ---
 
@@ -32,7 +32,7 @@ Your database also stores only links, not embed code. When a provider changes ho
 |---|---|---|
 | YouTube | `youtube.com/watch?v=…`, `youtu.be/…`, `/shorts/…`, `/live/…`, `/embed/…`, youtube-nocookie.com | Shorts embed vertically. `t=`/`start=` (`157`, `2m37s`) sets the start time. |
 | Vimeo | `vimeo.com/…` | Via Vimeo's oEmbed, with the title as a caption. |
-| Dailymotion | `dailymotion.com/video/…`, `dai.ly/…` | Needs your Player ID (`dm=`) for the inline player; otherwise a thumbnail that links to the video. |
+| Dailymotion | `dailymotion.com/video/…`, `dai.ly/…` | Needs your Player ID (`dm`) for the inline player; otherwise a thumbnail that links to the video. |
 | Glomex | `exchange.glomex.com/video/v-…?integrationId=…` | Paste the oEmbed URL from your Glomex account. |
 | Facebook | Posts: `facebook.com/…/posts/…`. Video: `/videos/…`, `/reel/…`, `/watch?v=…` | Posts use Facebook's SDK, video uses Facebook's player. |
 | Instagram | `instagram.com/p/…`, `instagram.com/reel/…` | Uses Instagram's embed script, with a "View this post on Instagram" link if it's blocked. |
@@ -49,10 +49,10 @@ Links are matched by domain, so `www.` and `m.` variants work too. Third-party s
 
 ## Install
 
-Add the script before `</body>`. The copy on GitHub Pages is pinned to the version in its path:
+Add the script before `</body>`. The hosted copy is pinned to the version in its path:
 
 ```html
-<script src="https://fevangelou.github.io/uembed.js/releases/2.0/uembed.js"></script>
+<script src="https://uembed.nuevvo.com/releases/2.0/uembed.js"></script>
 ```
 
 To host it yourself, put `uembed.js` and `uembed.css` in the same folder. The script finds its stylesheet next to it. Every release is kept in [`docs/releases/`](docs/releases/).
@@ -98,20 +98,21 @@ Links from unsupported sites are never changed.
 
 ## Options
 
-Add options as parameters on the script's URL, e.g. `uembed.js?context=article-body&b=square`.
+Add options as parameters on the script's URL, e.g. `uembed.js?context=article-body&b=square`. Booleans take `0` (off) or `1` (on).
 
-| Parameter | Default | What it does |
-|---|---|---|
-| `context` | whole `<body>` | CSS class of the element(s) to scan. Every element with that class is scanned. |
-| `bare=0` | on | Only convert links in brackets. By default a supported link alone on its line converts too. |
-| `mode` | `dom` | `dom` replaces only the link itself and leaves the rest of the page untouched. `block` rewrites only the paragraphs that contain a link. `html` rewrites the whole context at once (the 1.x behaviour), which removes other scripts' event handlers and widgets in it. |
-| `watch=1` | off | With `mode=dom`, also convert links added later (AJAX, infinite scroll, comments). |
-| `b` | `curly` | Brackets to look for: `curly`, `square` or `parentheses`. |
-| `dm` | none | Your Dailymotion Player ID, from Dailymotion Studio. Dailymotion has required one since September 2026. |
-| `r=0` | on | Turn off responsive mode and the stylesheet, and use fixed sizes. |
-| `w`, `h` | `320`, `206` | Embed width and height in pixels, used with `r=0`. |
-| `c` | `uEmbedContainer` | CSS class of the element that wraps each embed. |
-| `dev=1` | off | Skip the browser cache for the stylesheet and log each conversion to the console. |
+| Parameter | Type | Values | Default | Description |
+|---|---|---|---|---|
+| `context` | string | CSS class name | whole `<body>` | Element(s) to scan: every element with this class. |
+| `bare` | boolean | `0` \| `1` | `1` | Also convert a supported link that sits alone on its line, without brackets. |
+| `mode` | string | `dom` \| `block` \| `html` | `dom` | How the page is changed. `dom` replaces only the link itself and leaves everything else untouched. `block` rewrites only the paragraphs that contain a link. `html` rewrites the whole context at once (the 1.x behaviour), which removes other scripts' event handlers and widgets in it. |
+| `watch` | boolean | `0` \| `1` | `0` | With `mode=dom`, also convert links added later (AJAX, infinite scroll, comments). |
+| `b` | string | `curly` \| `square` \| `parentheses` | `curly` | Brackets that mark a link for embedding. |
+| `dm` | string | Dailymotion Player ID | none | Your Player ID from Dailymotion Studio, required by Dailymotion since September 2026. Without it, Dailymotion links show a thumbnail that opens the video. |
+| `r` | boolean | `0` \| `1` | `1` | Responsive mode, with the auto-loaded stylesheet. With `0`, embeds use the fixed `w` and `h`. |
+| `w` | integer | pixels | `320` | Embed width when `r=0`. |
+| `h` | integer | pixels | `w` × 9/14 (`206`) | Embed height when `r=0`. |
+| `c` | string | CSS class name | `uEmbedContainer` | Class of the element that wraps each embed. |
+| `dev` | boolean | `0` \| `1` | `0` | Skip the browser cache for the stylesheet and log each conversion to the console. |
 
 If your site uses a Content Security Policy, give the uEmbed.js script tag a `nonce`. It's passed on to every script uEmbed.js adds.
 
@@ -138,11 +139,11 @@ Each embed is wrapped in a `<div>` you can style. `uembed.css` is added at the e
 
 | Hook | Where |
 |---|---|
-| `.uEmbedContainer` | Every embed's wrapper (change the class with `c=`) |
+| `.uEmbedContainer` | Every embed's wrapper (change the class with `c`) |
 | `.embedIsVideo`, `.embedIsAudio`, `.embedIsImage`, `.embedIsGeneric` | On the wrapper, by kind of media |
 | `[data-uembed="youtube"]` | On the wrapper, the provider's name: `youtube`, `vimeo`, `dailymotion`, `glomex`, `facebook`, `instagram`, `x`, `tiktok`, `spotify`, `soundcloud`, `flickr`, `giphy`, `tenor`, `imgur` |
 | `.mediaIsYouTubeShorts`, `.mediaIsTikTok`, `.mediaIsSpotify`, `.mediaIsGlomex` | On the iframe, for players with their own shape |
-| `.uEmbedThumb` | The thumbnail card that links out (Dailymotion without `dm=`) |
+| `.uEmbedThumb` | The thumbnail card that links out (Dailymotion without `dm`) |
 | `.uEmbedPlaceholder`, `.uEmbedNotLoaded` | While an embed is loading, and if it fails |
 
 ## Browser support
@@ -155,12 +156,16 @@ Current versions of Chrome, Edge, Firefox and Safari. Internet Explorer isn't su
 |---|---|
 | `uembed.js`, `uembed.css` | The latest release |
 | `docs/releases/` | Every release, by version |
-| `docs/index.html` | The website, served by GitHub Pages |
-| `docs/demo/` | The demo site, [Mostly Feedback](https://fevangelou.github.io/uembed.js/demo/) |
+| `docs/index.html` | The website, [uembed.nuevvo.com](https://uembed.nuevvo.com/), served by GitHub Pages |
+| `docs/demo/` | The demo site, [Mostly Feedback](https://uembed.nuevvo.com/demo/) |
 | `docs/demo/test.html` | A plain test page for every way of writing links |
+
+## License
+
+uEmbed.js is released under the [MIT License](LICENSE).
 
 ## Credits
 
 Made by [Nuevvo](https://nuevvo.com). Follow Nuevvo on [X](https://x.com/nuevvo) and [Facebook](https://www.facebook.com/nuevvo).
 
-Copyright © 2018–2026 Nuevvo Webware P.C. All rights reserved.
+Copyright © 2018–2026 Nuevvo Webware P.C.

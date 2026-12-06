@@ -3,8 +3,8 @@
  * @package     uEmbed.js
  * @author      Fotis Evangelou
  * @url         https://nuevvo.com
- * @copyright   Copyright (c) 2018 - 2024 Nuevvo Webware P.C. All rights reserved.
- * @license     Commercial
+ * @copyright   Copyright (c) 2018 - 2024 Nuevvo Webware P.C.
+ * @license     MIT (see LICENSE)
  */
 
 var uEmbed = {

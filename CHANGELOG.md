@@ -25,6 +25,7 @@ A rewrite. Existing pages keep working, but see "Changed" for two new defaults.
 
 ### Changed
 
+- **License:** uEmbed.js is now released under the MIT License (previously commercial).
 - **New default:** `mode=dom` replaces only the link itself. Other scripts' event handlers and widgets in the content keep working. Use `mode=html` for the 1.x behaviour.
 - **New default:** supported links alone on their line convert without brackets (`bare=0` to turn off).
 - Rewritten in modern JavaScript. The only global is `window.uEmbed`. `uEmbed.init(target)` still works and returns the number of embeds created.
@@ -48,6 +49,7 @@ A rewrite. Existing pages keep working, but see "Changed" for two new defaults.
 - Titles from providers weren't escaped. `eval` is no longer used.
 - oEmbed requests gave up after 500 ms and briefly showed an error even when the embed loaded. They now wait up to 10 seconds.
 - The stylesheet path works from any folder and file name.
+- `dev` takes `0` or `1` like the other switches. `dev=0` used to turn it on.
 - Content inside `<pre>`, `<code>`, `<script>`, `<style>` and `<textarea>` is never converted.
 - Empty paragraphs left around embeds are removed.
 
