@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>uEmbed.js: paste a link, get a responsive embed</title>
+        <meta name="description" content="uEmbed.js turns media URLs in your content into responsive embeds. YouTube, Vimeo, Instagram, X, TikTok, Spotify and more, with one script tag." />
+        <meta name="theme-color" content="#ffe800" />
+        <meta property="og:title" content="uEmbed.js: paste a link, get a responsive embed" />
+        <meta property="og:description" content="Editors paste a URL. uEmbed.js turns it into a responsive embed. One script tag, 14 providers, no dependencies." />
+        <meta property="og:image" content="https://fevangelou.github.io/uembed.js/assets/img/og-image.jpg" />
+        <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+        <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="assets/css/site.css" />
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <div class="wrap">
+                <a class="brand" href="#top" aria-label="uEmbed.js home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 416.8 72" aria-hidden="true" focusable="false"><g transform="scale(0.64)" style="isolation:isolate"><g transform="translate(0 0)" fill="none" stroke="#0078bf" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34 8 C21 8 18 14 18 26 L18 38 C18 46 14 50 6 50 C14 50 18 54 18 62 L18 74 C18 86 21 92 34 92"/><path d="M86 8 C99 8 102 14 102 26 L102 38 C102 46 106 50 114 50 C106 50 102 54 102 62 L102 74 C102 86 99 92 86 92"/></g><g transform="translate(5 4)" fill="none" stroke="#ff48b0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:multiply"><path d="M34 8 C21 8 18 14 18 26 L18 38 C18 46 14 50 6 50 C14 50 18 54 18 62 L18 74 C18 86 21 92 34 92"/><path d="M86 8 C99 8 102 14 102 26 L102 38 C102 46 106 50 114 50 C106 50 102 54 102 62 L102 74 C102 86 99 92 86 92"/></g><path d="M45 36 L45 57 C45 72 75 72 75 57 L75 36" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(93.4 53)" fill="currentColor"><path d="M15.552 0.896Q9.536 0.896 6.4959999999999996 -3.168Q3.456 -7.232 3.456 -15.552V-33.792H13.824V-16.896Q13.824 -12.16 15.232 -9.824Q16.64 -7.488 19.52 -7.488Q21.248 -7.488 22.496000000000002 -8.352Q23.744 -9.216000000000001 24.608 -10.784Q25.472 -12.352 25.888 -14.4Q26.304000000000002 -16.448 26.304000000000002 -18.88V-33.792H36.608000000000004V-13.696V0.0H28.416L28.224 -10.432H26.944Q25.984 -6.464 24.544 -3.936Q23.104 -1.408 20.927999999999997 -0.25599999999999995Q18.752 0.896 15.552 0.896ZM43.712 0.0V-42.24H54.08V0.0ZM51.2 0.0V-8.32H77.24799999999999V0.0ZM51.2 -17.536V-25.024H73.98400000000001V-17.536ZM51.2 -33.984V-42.24H77.056V-33.984ZM82.432 0.0V-21.824V-33.792H90.56L90.688 -23.872H91.968Q92.864 -27.52 94.336 -29.92Q95.80799999999999 -32.32 97.91999999999999 -33.504000000000005Q100.032 -34.688 102.848 -34.688Q105.792 -34.688 107.744 -33.44Q109.696 -32.192 110.848 -29.792Q112.0 -27.392 112.384 -23.872H113.47200000000001Q114.49600000000001 -27.648 116.16 -30.048000000000002Q117.824 -32.448 120.128 -33.568Q122.432 -34.688 125.12 -34.688Q128.0 -34.688 130.144 -33.568Q132.288 -32.448 133.728 -30.240000000000002Q135.168 -28.032 135.872 -24.736Q136.576 -21.44 136.576 -17.088V0.0H126.208V-15.808Q126.208 -19.2 125.664 -21.439999999999998Q125.12 -23.68 123.968 -24.8Q122.816 -25.92 121.024 -25.92Q118.976 -25.92 117.536 -24.576Q116.096 -23.232 115.328 -20.832Q114.56 -18.432000000000002 114.56 -15.424V0.0H104.44800000000001V-15.616Q104.44800000000001 -19.136 103.84 -21.375999999999998Q103.232 -23.616 102.048 -24.768Q100.864 -25.92 99.072 -25.92Q97.024 -25.92 95.616 -24.576Q94.208 -23.232 93.47200000000001 -20.832Q92.736 -18.432000000000002 92.736 -15.424V0.0ZM164.16 0.896Q160.96 0.896 158.56 -0.32Q156.16 -1.536 154.656 -3.968Q153.15200000000002 -6.4 152.64000000000001 -9.984H151.424L151.232 0.0H142.784V-16.576V-46.08H153.088V-34.88Q153.088 -33.344 152.864 -31.648000000000003Q152.64000000000001 -29.952 152.288 -28.096000000000004Q151.936 -26.240000000000002 151.552 -24.128H153.024Q153.92000000000002 -27.584 155.392 -29.887999999999998Q156.864 -32.192 159.072 -33.376000000000005Q161.28 -34.56 164.288 -34.56Q168.512 -34.56 171.61599999999999 -32.384Q174.72 -30.208000000000002 176.44799999999998 -26.208000000000002Q178.176 -22.208000000000002 178.176 -16.64Q178.176 -11.264 176.48 -7.327999999999999Q174.784 -3.392 171.648 -1.248Q168.512 0.896 164.16 0.896ZM160.32 -7.424Q162.43200000000002 -7.424 164.032 -8.608Q165.632 -9.792 166.496 -11.936Q167.36 -14.08 167.36 -16.96Q167.36 -19.904 166.52800000000002 -21.984Q165.696 -24.064 164.192 -25.216Q162.688 -26.368000000000002 160.576 -26.368000000000002Q159.168 -26.368000000000002 157.984 -25.856Q156.8 -25.344 155.904 -24.448Q155.008 -23.552 154.368 -22.432000000000002Q153.728 -21.312 153.40800000000002 -20.064Q153.088 -18.816 153.088 -17.6V-16.256Q153.088 -14.912 153.47199999999998 -13.376000000000001Q153.856 -11.84 154.72 -10.496Q155.584 -9.152000000000001 156.96 -8.288Q158.336 -7.424 160.32 -7.424ZM199.04000000000002 0.896Q194.816 0.896 191.488 -0.22400000000000003Q188.16000000000003 -1.344 185.824 -3.52Q183.488 -5.696 182.272 -8.896Q181.056 -12.096 181.056 -16.256Q181.056 -20.288 182.24 -23.68Q183.424 -27.072 185.632 -29.536Q187.84 -32.0 191.072 -33.344Q194.304 -34.688 198.336 -34.688Q202.43200000000002 -34.688 205.536 -33.376000000000005Q208.64000000000001 -32.064 210.656 -29.503999999999998Q212.67200000000003 -26.944 213.632 -23.264Q214.592 -19.584 214.27200000000002 -14.848L187.84 -14.656V-20.032L208.38400000000001 -20.224L204.73600000000002 -17.728Q205.18400000000003 -20.928 204.35200000000003 -22.944000000000003Q203.52 -24.96 201.92000000000002 -25.887999999999998Q200.32000000000002 -26.816 198.464 -26.816Q196.22400000000002 -26.816 194.52800000000002 -25.6Q192.83200000000002 -24.384 191.872 -22.08Q190.912 -19.776 190.912 -16.448Q190.912 -11.200000000000001 193.18400000000003 -8.832Q195.45600000000002 -6.464 198.976 -6.464Q200.704 -6.464 201.856 -6.944000000000001Q203.008 -7.424 203.74400000000003 -8.16Q204.48000000000002 -8.896 204.89600000000002 -9.792000000000002Q205.312 -10.688 205.568 -11.52L214.52800000000002 -9.6Q214.01600000000002 -7.232 212.89600000000002 -5.312Q211.776 -3.392 209.888 -1.984Q208.0 -0.5760000000000001 205.344 0.15999999999999998Q202.68800000000002 0.896 199.04000000000002 0.896ZM231.61599999999999 0.896Q227.392 0.896 224.224 -1.248Q221.05599999999998 -3.392 219.26399999999998 -7.3919999999999995Q217.47199999999998 -11.392 217.47199999999998 -16.96Q217.47199999999998 -22.080000000000002 219.00799999999998 -26.048000000000002Q220.54399999999998 -30.016000000000002 223.584 -32.288000000000004Q226.624 -34.56 231.10399999999998 -34.56Q234.304 -34.56 236.512 -33.408Q238.72 -32.256 240.192 -29.951999999999998Q241.664 -27.648 242.56 -24.128H244.16Q243.712 -26.304000000000002 243.32799999999997 -28.256Q242.944 -30.208000000000002 242.71999999999997 -31.904000000000003Q242.49599999999998 -33.6 242.49599999999998 -34.88V-46.08H252.86399999999998V-16.512V0.0H244.416L244.28799999999998 -9.984H242.88Q242.176 -6.144 240.672 -3.744Q239.168 -1.344 236.89600000000002 -0.22400000000000003Q234.624 0.896 231.61599999999999 0.896ZM235.328 -7.424Q237.31199999999998 -7.424 238.688 -8.288Q240.064 -9.152000000000001 240.89600000000002 -10.496Q241.728 -11.84 242.112 -13.376000000000001Q242.49599999999998 -14.912 242.49599999999998 -16.256V-17.6Q242.49599999999998 -18.816 242.176 -20.032Q241.856 -21.248 241.248 -22.4Q240.64 -23.552 239.74399999999997 -24.448Q238.84799999999998 -25.344 237.664 -25.856Q236.48 -26.368000000000002 235.072 -26.368000000000002Q232.95999999999998 -26.368000000000002 231.456 -25.216Q229.952 -24.064 229.152 -21.951999999999998Q228.352 -19.84 228.352 -16.96Q228.352 -14.08 229.184 -11.936Q230.016 -9.792 231.61599999999999 -8.608Q233.216 -7.424 235.328 -7.424Z"/><path d="M263.552 0.8320000000000001Q260.224 0.8320000000000001 258.592 -0.576Q256.96 -1.984 256.96 -4.928Q256.96 -7.936 258.592 -9.344000000000001Q260.224 -10.752 263.552 -10.752Q266.944 -10.752 268.608 -9.344000000000001Q270.272 -7.936 270.272 -4.928Q270.272 0.8320000000000001 263.552 0.8320000000000001ZM271.74399999999997 13.312000000000001Q271.424 13.312000000000001 271.23199999999997 13.312000000000001Q271.03999999999996 13.312000000000001 270.784 13.312000000000001L269.952 4.5440000000000005Q272.448 4.224 273.472 3.2640000000000002Q274.496 2.3040000000000003 274.496 -0.192V-33.792H284.864V0.384Q284.864 3.84 284.0 6.304Q283.13599999999997 8.768 281.472 10.304Q279.808 11.84 277.344 12.576Q274.88 13.312000000000001 271.74399999999997 13.312000000000001ZM279.68 -38.528Q276.736 -38.528 275.168 -39.775999999999996Q273.59999999999997 -41.024 273.59999999999997 -43.328Q273.59999999999997 -45.76 275.168 -47.007999999999996Q276.736 -48.256 279.68 -48.256Q282.688 -48.256 284.256 -47.007999999999996Q285.824 -45.76 285.824 -43.392Q285.824 -41.024 284.256 -39.775999999999996Q282.688 -38.528 279.68 -38.528ZM305.34399999999994 0.896Q301.95199999999994 0.896 299.19999999999993 0.28800000000000003Q296.448 -0.32 294.4 -1.472Q292.352 -2.624 291.03999999999996 -4.256Q289.72799999999995 -5.888 289.21599999999995 -7.872L296.89599999999996 -11.264Q297.34399999999994 -10.176 298.46399999999994 -9.056000000000001Q299.58399999999995 -7.936 301.472 -7.232Q303.35999999999996 -6.5280000000000005 306.04799999999994 -6.5280000000000005Q308.60799999999995 -6.5280000000000005 310.04799999999994 -7.264Q311.48799999999994 -8.0 311.48799999999994 -9.408Q311.48799999999994 -10.432 310.688 -11.04Q309.888 -11.648 308.288 -12.128Q306.688 -12.608 304.31999999999994 -13.056000000000001Q301.888 -13.568 299.39199999999994 -14.24Q296.89599999999996 -14.912 294.71999999999997 -16.096Q292.544 -17.28 291.23199999999997 -19.232Q289.91999999999996 -21.184 289.91999999999996 -24.192Q289.91999999999996 -27.328 291.58399999999995 -29.664Q293.248 -32.0 296.544 -33.344Q299.84 -34.688 304.57599999999996 -34.688Q308.79999999999995 -34.688 312.0 -33.6Q315.2 -32.512 317.34399999999994 -30.496000000000002Q319.48799999999994 -28.48 320.31999999999994 -25.664L312.06399999999996 -22.72Q311.74399999999997 -24.128 310.75199999999995 -25.152Q309.76 -26.176000000000002 308.256 -26.72Q306.75199999999995 -27.264 304.70399999999995 -27.264Q302.20799999999997 -27.264 300.832 -26.496000000000002Q299.45599999999996 -25.728 299.45599999999996 -24.448Q299.45599999999996 -23.424 300.38399999999996 -22.752000000000002Q301.31199999999995 -22.080000000000002 303.03999999999996 -21.632Q304.768 -21.184 307.13599999999997 -20.672Q309.63199999999995 -20.16 312.09599999999995 -19.488Q314.55999999999995 -18.816 316.57599999999996 -17.695999999999998Q318.592 -16.576 319.77599999999995 -14.752Q320.96 -12.928 320.96 -10.048Q320.96 -6.656000000000001 319.168 -4.192Q317.376 -1.728 313.888 -0.416Q310.4 0.896 305.34399999999994 0.896Z"/></g></svg></a>
+                <ul class="nav">
+                    <li><a href="#why">Why</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#install">Install</a></li>
+                    <li><a href="#reference">Reference</a></li>
+                    <li><a href="#changelog">Changelog</a></li>
+                </ul>
+                <ul class="social" aria-label="Elsewhere">
+                    <li><a href="https://github.com/fevangelou/uembed.js" aria-label="uEmbed.js on GitHub"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-github"></use></svg></a></li>
+                    <li><a href="https://x.com/nuevvo" aria-label="Nuevvo on X"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-twitter-x"></use></svg></a></li>
+                    <li><a href="https://www.facebook.com/nuevvo" aria-label="Nuevvo on Facebook"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-facebook"></use></svg></a></li>
+                </ul>
+                <details class="menu">
+                    <summary><svg class="icon open" aria-hidden="true"><use href="assets/img/icons.svg#i-list"></use></svg><svg class="icon close" aria-hidden="true"><use href="assets/img/icons.svg#i-x-lg"></use></svg> Menu</summary>
+                    <ul>
+                        <li><a href="#why">Why</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#install">Install</a></li>
+                        <li><a href="#reference">Reference</a></li>
+                        <li><a href="#changelog">Changelog</a></li>
+                    </ul>
+                </details>
+            </div>
+        </header>
+
+        <main id="main">
+            <!-- Hero -->
+            <section class="hero" id="top" aria-labelledby="hero-title">
+                <div class="wrap hero-grid">
+                    <div>
+                        <div class="headline">
+                            <svg class="brace" viewBox="0 0 40 100" aria-hidden="true"><path class="ink-blue" d="M34 8 C21 8 18 14 18 26 L18 38 C18 46 14 50 6 50 C14 50 18 54 18 62 L18 74 C18 86 21 92 34 92" /><path class="ink-pink" d="M34 8 C21 8 18 14 18 26 L18 38 C18 46 14 50 6 50 C14 50 18 54 18 62 L18 74 C18 86 21 92 34 92" /></svg>
+                            <h1 id="hero-title"><span>Paste a link.</span> <span>Get the embed.</span></h1>
+                            <svg class="brace" viewBox="0 0 40 100" aria-hidden="true"><path class="ink-blue" d="M6 8 C19 8 22 14 22 26 L22 38 C22 46 26 50 34 50 C26 50 22 54 22 62 L22 74 C22 86 19 92 6 92" /><path class="ink-pink" d="M6 8 C19 8 22 14 22 26 L22 38 C22 46 26 50 34 50 C26 50 22 54 22 62 L22 74 C22 86 19 92 6 92" /></svg>
+                        </div>
+                        <p class="lede">uEmbed.js turns plain media links in your content into responsive embeds. YouTube, Vimeo, Instagram, X, TikTok, Spotify and eight more. No HTML for your editors, one script tag for you.</p>
+                        <div class="install-line">
+                            <pre><code id="cdn-line"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://fevangelou.github.io/uembed.js/releases/2.0/uembed.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+                            <button class="copy" type="button" data-copy="cdn-line"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clipboard"></use></svg><span>Copy</span></button>
+                        </div>
+                        <div class="cta-row">
+                            <a class="btn primary" href="demo/"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-eye-fill"></use></svg>Open the demo site</a>
+                            <a class="btn" href="https://github.com/fevangelou/uembed.js"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-github"></use></svg>View on GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="morph" aria-label="Example: a link in the editor becomes a video on the page">
+                        <div class="panel cms">
+                            <p class="panel-label"><span class="dots"><i></i><i></i><i></i></span>What your editor types</p>
+                            <span class="line"></span>
+                            <span class="line short"></span>
+                            <p><span class="typed"><b>{</b>https://youtu.be/v2AC41dglnM<b>}</b></span></p>
+                            <span class="line"></span>
+                        </div>
+                        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="assets/img/icons.svg#i-braces"></use></svg> uEmbed.js does the rest</div>
+                        <div class="panel result">
+                            <p class="panel-label"><span class="dots"><i></i><i></i><i></i></span>What your readers see</p>
+                            <div class="player">
+                                <img src="demo/static/img/acdc-buenos-aires.webp" width="1600" height="855" alt="" />
+                                <span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393" /></svg></span>
+                                <span class="bar"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Providers -->
+            <section class="wall" aria-label="Supported providers">
+                <div class="wrap">
+                    <p>Works with links from</p>
+                    <ul>
+                        <li>YouTube</li><li>Vimeo</li><li>Instagram</li><li>X</li><li>TikTok</li><li>Facebook</li><li class="new">Spotify</li><li>SoundCloud</li><li>Dailymotion</li><li>Flickr</li><li>Giphy</li><li>Tenor</li><li>imgur</li><li>Glomex</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Why -->
+            <section class="section" id="why" aria-labelledby="why-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="why-title">Editors paste links. Pages get embeds.</h2>
+                        <p class="lede">Built at Nuevvo for busy content teams, and running on live sites for years.</p>
+                    </div>
+                    <div class="why-grid">
+                        <div class="story measure">
+                            <p>An editor spots a video, a post or a track they want in an article. Normally that means finding the share menu, copying an embed code, switching the editor to HTML view, pasting it in, and hoping the editor doesn't mangle it on save.</p>
+                            <p>Even when it works, the result is <strong>a fixed-size embed that breaks on phones</strong>, and fixing that falls to whoever looks after the site's code.</p>
+                            <p>With uEmbed.js, the editor <strong>copies the link and puts it in curly braces</strong>, or simply on a line of its own. When the page loads, uEmbed.js swaps the link for the right embed and makes it responsive. Two birds, one stone.</p>
+                            <p>There's a quieter benefit too. Your database only stores links, not embed code. When a provider changes how its embeds work (Dailymotion did, in September 2026), <strong>you update one script and every old article is fixed</strong>.</p>
+                        </div>
+                        <div class="ways">
+                            <div class="way old">
+                                <h3>The usual way</h3>
+                                <ol>
+                                    <li>Find the share menu, then “Embed”</li>
+                                    <li>Copy a block of HTML</li>
+                                    <li>Switch the editor to source view</li>
+                                    <li>Paste, save, check it didn't break</li>
+                                    <li>Ask a developer to make it responsive</li>
+                                </ol>
+                            </div>
+                            <div class="way new">
+                                <h3>With uEmbed.js</h3>
+                                <ol>
+                                    <li><code>{https://vimeo.com/76979871}</code></li>
+                                </ol>
+                                <p>That's it. Phones, tablets and desktops included.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="features">
+                        <article class="feature wide ink">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plugin"></use></svg></span>
+                            <h3>One script tag. That's the whole integration.</h3>
+                            <p>uEmbed.js loads its own stylesheet, works on rendered HTML from any CMS (WordPress, Joomla, Drupal, a static site, your own), and needs no build step or dependencies. About 11 KB gzipped, plus 1.4 KB of CSS.</p>
+                        </article>
+                        <article class="feature yellow">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone-fill"></use></svg></span>
+                            <h3>Responsive by default</h3>
+                            <p>Video keeps its shape, vertical video stays vertical, audio players keep their height. Nothing spills out of a narrow column.</p>
+                        </article>
+                        <article class="feature">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-braces"></use></svg></span>
+                            <h3>Three ways to write a link</h3>
+                            <p>In curly braces, alone on its own line, or after the editor has turned it into a link. Square brackets or parentheses if braces clash with your templates.</p>
+                        </article>
+                        <article class="feature blue">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-lightning-charge-fill"></use></svg></span>
+                            <p class="stat">10×<small> faster</small></p>
+                            <p>20 YouTube links in a long article: about 25 ms in 2.0, 261 ms in 1.11. One pass, one write, every third-party script loaded once.</p>
+                        </article>
+                        <article class="feature pink">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-code-slash"></use></svg></span>
+                            <h3>Leaves your page alone</h3>
+                            <p>By default only the link itself is replaced, so sliders, lightboxes and other scripts keep working. Code samples and <code>&lt;pre&gt;</code> blocks are skipped.</p>
+                        </article>
+                        <article class="feature">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-broadcast"></use></svg></span>
+                            <h3>Content that arrives later</h3>
+                            <p>Comments, infinite scroll, AJAX tabs: add <code>watch=1</code> and new links convert as they appear, or call <code>uEmbed.init()</code> yourself.</p>
+                        </article>
+                        <article class="feature wide">
+                            <span class="badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-shield-check"></use></svg></span>
+                            <h3>Careful with what it touches</h3>
+                            <p>Titles from providers are escaped, there's no <code>eval</code>, and if your site uses a Content Security Policy, the script's <code>nonce</code> is passed on to every script uEmbed.js adds. Unsupported links and links inside a sentence are never touched.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo -->
+            <section class="section demo" id="demo" aria-labelledby="demo-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="demo-title">See it on a real-looking site</h2>
+                        <p class="lede">Every embed on our demo site started as a plain link in its HTML. No embed code anywhere.</p>
+                    </div>
+                    <div class="showcase">
+                        <img src="assets/img/screens/demo-top.webp" width="1440" height="960" alt="The top of the Mostly Feedback demo site: a big masthead and a lead story with a YouTube video" />
+                        <div class="overlay">
+                            <div>
+                                <h3>Meet Mostly Feedback, our demo rock magazine</h3>
+                                <p>36 embeds from 13 providers: videos, Shorts and TikToks in a row, a Spotify and SoundCloud playlist, posts, GIFs and photos. All from one script tag with default settings.</p>
+                            </div>
+                            <a class="btn primary huge" href="demo/"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-box-arrow-up-right"></use></svg>Visit the demo site</a>
+                        </div>
+                    </div>
+                    <div class="shots">
+                        <figure class="shot">
+                            <a href="demo/#foo"><img src="assets/img/screens/demo-foo.webp" width="1440" height="1240" alt="Demo section with a photo, an Instagram post, an X post and Spotify players" loading="lazy" /></a>
+                            <figcaption><strong>Posts and players, side by side</strong>Instagram, X and Spotify in a magazine grid.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                            <a href="demo/#listen"><img src="assets/img/screens/demo-playlist.webp" width="1440" height="1380" alt="Demo playlist with Spotify tracks, a Spotify playlist and album, and SoundCloud players" loading="lazy" /></a>
+                            <figcaption><strong>A playlist built from links</strong>Spotify tracks, albums and playlists, plus a SoundCloud track and set.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                            <a href="demo/#funny"><img src="assets/img/screens/demo-funny.webp" width="1440" height="1146" alt="Demo section with a YouTube clip, Tenor and Giphy GIFs and an imgur post" loading="lazy" /></a>
+                            <figcaption><strong>GIFs and clips</strong>YouTube, Tenor, Giphy and imgur in a masonry layout.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Install -->
+            <section class="section install" id="install" aria-labelledby="install-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="install-title">Install in about a minute</h2>
+                        <p class="lede">No package manager, no build. Link the hosted file or keep your own copy.</p>
+                    </div>
+                    <ol class="steps">
+                        <li>
+                            <div>
+                                <h3>Add the script before <code>&lt;/body&gt;</code></h3>
+                                <p>Use the copy served from GitHub Pages, pinned to version 2.0:</p>
+                                <div class="code">
+                                    <pre><code id="step-1"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://fevangelou.github.io/uembed.js/releases/2.0/uembed.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+                                    <button class="copy" type="button" data-copy="step-1"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clipboard"></use></svg><span>Copy</span></button>
+                                </div>
+                                <p>Or host it yourself: put <code>uembed.js</code> and <code>uembed.css</code> in the same folder. The script finds its stylesheet next to it.</p>
+                                <div class="downloads">
+                                    <a class="btn" href="releases/2.0/uembed.js" download><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg>uembed.js</a>
+                                    <a class="btn" href="releases/2.0/uembed.css" download><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg>uembed.css</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Point it at your content (optional)</h3>
+                                <p>By default uEmbed.js scans the whole <code>&lt;body&gt;</code>. To limit it to your article text, pass the CSS class of the element that wraps it:</p>
+                                <div class="code">
+                                    <pre><code id="step-2"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"…/uembed.js?context=article-body"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+                                    <button class="copy" type="button" data-copy="step-2"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clipboard"></use></svg><span>Copy</span></button>
+                                </div>
+                                <p>All the options work this way, as parameters on the script's URL. See <a href="#ref-options">Options</a>.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Tell your editors</h3>
+                                <p>Copy a link, paste it in curly braces or on its own line, publish. That's the whole training session.</p>
+                                <pre><code><span class="c">&lt;!-- in the article, as saved by the editor --&gt;</span>
+<span class="t">&lt;p&gt;</span>Here's the video everyone is talking about:<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p&gt;</span><span class="b">{</span><span class="s">https://www.youtube.com/watch?v=v2AC41dglnM</span><span class="b">}</span><span class="t">&lt;/p&gt;</span></code></pre>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Reference -->
+            <section class="section" id="reference" aria-labelledby="reference-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="reference-title">Reference</h2>
+                        <p class="lede">How to write links, every option, every provider, and the hooks for developers.</p>
+                    </div>
+                    <div class="ref-grid">
+                        <nav class="ref-nav" aria-label="Reference sections">
+                            <ol>
+                                <li><a href="#ref-links">Writing links</a></li>
+                                <li><a href="#ref-live">Live example</a></li>
+                                <li><a href="#ref-options">Options</a></li>
+                                <li><a href="#ref-providers">Providers</a></li>
+                                <li><a href="#ref-js">JavaScript</a></li>
+                                <li><a href="#ref-css">Styling</a></li>
+                            </ol>
+                        </nav>
+                        <div>
+                            <div class="ref-block" id="ref-links">
+                                <h3>Writing links</h3>
+                                <p>Any of these become an embed, as long as the link is from a <a href="#ref-providers">supported provider</a>. Everything else is left exactly as it was.</p>
+                                <div class="examples">
+                                    <div class="example">
+                                        <h4>In curly braces</h4>
+                                        <p>Anywhere in the text. Spaces inside the braces are ignored.</p>
+                                        <pre><code><span class="t">&lt;p&gt;</span><span class="b">{</span><span class="s">https://vimeo.com/76979871</span><span class="b">}</span><span class="t">&lt;/p&gt;</span></code></pre>
+                                    </div>
+                                    <div class="example">
+                                        <h4>Alone on its own line</h4>
+                                        <p>No braces needed when the link is the only thing in a paragraph, list item or line. Turn off with <code>bare=0</code>.</p>
+                                        <pre><code><span class="t">&lt;p&gt;</span><span class="s">https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj</span><span class="t">&lt;/p&gt;</span></code></pre>
+                                    </div>
+                                    <div class="example">
+                                        <h4>After the editor linked it</h4>
+                                        <p>Many editors turn a pasted URL into a link. That's fine, in braces or on its own line.</p>
+                                        <pre><code><span class="t">&lt;p&gt;</span><span class="b">{</span><span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"https://youtu.be/v2AC41dglnM"</span><span class="t">&gt;</span>https://youtu.be/v2AC41dglnM<span class="t">&lt;/a&gt;</span><span class="b">}</span><span class="t">&lt;/p&gt;</span></code></pre>
+                                    </div>
+                                    <div class="example">
+                                        <h4>Other brackets</h4>
+                                        <p>If curly braces clash with your templates, switch to <code>b=square</code> or <code>b=parentheses</code>.</p>
+                                        <pre><code><span class="t">&lt;p&gt;</span><span class="b">[</span><span class="s">https://soundcloud.com/diiv/doused</span><span class="b">]</span><span class="t">&lt;/p&gt;</span></code></pre>
+                                    </div>
+                                    <div class="example no">
+                                        <h4>Left alone: a link inside a sentence</h4>
+                                        <p>Without braces, a URL in running text stays text.</p>
+                                        <pre><code><span class="t">&lt;p&gt;</span>Watch https://youtu.be/v2AC41dglnM later.<span class="t">&lt;/p&gt;</span></code></pre>
+                                    </div>
+                                    <div class="example no">
+                                        <h4>Left alone: a link with its own text</h4>
+                                        <p>A link that says something other than the URL is a deliberate link, not an embed.</p>
+                                        <pre><code><span class="t">&lt;p&gt;&lt;a</span> <span class="a">href</span>=<span class="s">"https://youtu.be/v2AC41dglnM"</span><span class="t">&gt;</span>Watch the video<span class="t">&lt;/a&gt;&lt;/p&gt;</span></code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ref-block" id="ref-live">
+                                <h3>Live example</h3>
+                                <p>This page runs uEmbed.js too, limited with <code>context=uembed-live</code> to the box on the right. Same links as on the left, converted as the page loaded.</p>
+                                <div class="live">
+                                    <pre><code><span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"uembed-live"</span><span class="t">&gt;</span>
+  <span class="t">&lt;p&gt;</span><span class="b">{</span><span class="s">https://vimeo.com/76979871</span><span class="b">}</span><span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;p&gt;</span><span class="s">https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj</span><span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/div&gt;</span>
+
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"…/uembed.js?context=uembed-live"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+                                    <div class="live-result">
+                                        <p class="panel-label">Result, live</p>
+                                        <div class="uembed-live">
+                                            <p>{https://vimeo.com/76979871}</p>
+                                            <p>https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ref-block" id="ref-options">
+                                <h3>Options</h3>
+                                <p>Add options as parameters on the script's URL, for example <code>uembed.js?context=article-body&amp;b=square</code>. In order of how often you'll need them:</p>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead>
+                                        <tbody>
+                                            <tr><td data-label="Parameter"><code>context</code></td><td data-label="Default" class="muted">whole <code>&lt;body&gt;</code></td><td data-label="What it does">CSS class of the element(s) to scan, e.g. <code>context=article-body</code>. Every element with that class is scanned.</td></tr>
+                                            <tr><td data-label="Parameter"><code>bare=0</code></td><td data-label="Default" class="muted">on</td><td data-label="What it does">Only convert links in brackets. By default a supported link alone on its line converts too.</td></tr>
+                                            <tr><td data-label="Parameter"><code>mode</code></td><td data-label="Default" class="muted"><code>dom</code></td><td data-label="What it does"><code>dom</code> replaces only the link itself and leaves the rest of the page untouched. <code>block</code> rewrites only the paragraphs that contain a link. <code>html</code> rewrites the whole context at once, as 1.x did, which removes other scripts' event handlers and widgets in it.</td></tr>
+                                            <tr><td data-label="Parameter"><code>watch=1</code></td><td data-label="Default" class="muted">off</td><td data-label="What it does">With <code>mode=dom</code>, also convert links added to the page later (AJAX, infinite scroll, comments).</td></tr>
+                                            <tr><td data-label="Parameter"><code>b</code></td><td data-label="Default" class="muted"><code>curly</code></td><td data-label="What it does">Brackets to look for: <code>curly</code>, <code>square</code> or <code>parentheses</code>.</td></tr>
+                                            <tr><td data-label="Parameter"><code>dm</code></td><td data-label="Default" class="muted">none</td><td data-label="What it does">Your Dailymotion Player ID, from Dailymotion Studio. Dailymotion has required one since September 2026. Without it, Dailymotion links show a thumbnail that opens the video on Dailymotion.</td></tr>
+                                            <tr><td data-label="Parameter"><code>r=0</code></td><td data-label="Default" class="muted">on</td><td data-label="What it does">Turn off responsive mode and the stylesheet, and use fixed sizes instead.</td></tr>
+                                            <tr><td data-label="Parameter"><code>w</code>, <code>h</code></td><td data-label="Default" class="muted">320, 206</td><td data-label="What it does">Embed width and height in pixels, used with <code>r=0</code>.</td></tr>
+                                            <tr><td data-label="Parameter"><code>c</code></td><td data-label="Default" class="muted"><code>uEmbedContainer</code></td><td data-label="What it does">CSS class for the element that wraps each embed.</td></tr>
+                                            <tr><td data-label="Parameter"><code>dev=1</code></td><td data-label="Default" class="muted">off</td><td data-label="What it does">Skip the browser cache for the stylesheet and log each conversion to the console.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="ref-block" id="ref-providers">
+                                <h3>Providers</h3>
+                                <p>Links are matched by their domain, so <code>m.</code> and <code>www.</code> variants work too. Where a provider needs its own script (X, Instagram, Facebook, imgur, Tenor), it's loaded once, however many embeds use it.</p>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead><tr><th>Provider</th><th>Links that work</th><th>Notes</th></tr></thead>
+                                        <tbody>
+                                            <tr><td data-label="Provider">YouTube</td><td data-label="Links that work"><code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code>, <code>/shorts/…</code>, <code>/live/…</code>, <code>/embed/…</code>, youtube-nocookie.com</td><td data-label="Notes">Shorts embed vertically. A <code>t=</code> or <code>start=</code> time (<code>157</code>, <code>2m37s</code>) becomes the start position.</td></tr>
+                                            <tr><td data-label="Provider">Vimeo</td><td data-label="Links that work"><code>vimeo.com/…</code></td><td data-label="Notes">Via Vimeo's oEmbed, with the title as a caption.</td></tr>
+                                            <tr><td data-label="Provider">Dailymotion</td><td data-label="Links that work"><code>dailymotion.com/video/…</code>, <code>dai.ly/…</code></td><td data-label="Notes">Needs <code>dm=</code> for the inline player, otherwise a thumbnail link.</td></tr>
+                                            <tr><td data-label="Provider">Glomex</td><td data-label="Links that work"><code>exchange.glomex.com/video/v-…?integrationId=…</code></td><td data-label="Notes">Paste the oEmbed URL from your Glomex account.</td></tr>
+                                            <tr><td data-label="Provider">Facebook</td><td data-label="Links that work">Posts: <code>facebook.com/…/posts/…</code>. Video: <code>/videos/…</code>, <code>/reel/…</code>, <code>/watch?v=…</code></td><td data-label="Notes">Posts use Facebook's SDK, video uses Facebook's player.</td></tr>
+                                            <tr><td data-label="Provider">Instagram</td><td data-label="Links that work"><code>instagram.com/p/…</code></td><td data-label="Notes">Uses Instagram's embed script.</td></tr>
+                                            <tr><td data-label="Provider">X</td><td data-label="Links that work"><code>x.com/…/status/…</code>, <code>twitter.com/…/status/…</code></td><td data-label="Notes">Uses X's widgets script.</td></tr>
+                                            <tr><td data-label="Provider">TikTok</td><td data-label="Links that work"><code>tiktok.com/@…/video/…</code></td><td data-label="Notes">TikTok's own player, vertical.</td></tr>
+                                            <tr><td data-label="Provider">Spotify <span class="muted">(new)</span></td><td data-label="Links that work"><code>open.spotify.com/</code> track, album, playlist, artist, episode or show, including <code>/intl-xx/</code> links</td><td data-label="Notes">Tracks and episodes get the compact 152px player, the rest the 352px one.</td></tr>
+                                            <tr><td data-label="Provider">SoundCloud</td><td data-label="Links that work"><code>soundcloud.com/…</code>, playlists at <code>/sets/…</code></td><td data-label="Notes">166px player for a track, 450px with a track list for a playlist.</td></tr>
+                                            <tr><td data-label="Provider">Flickr</td><td data-label="Links that work"><code>flickr.com/photos/…</code>, <code>flic.kr/…</code></td><td data-label="Notes">The photo, linked to Flickr, with its title.</td></tr>
+                                            <tr><td data-label="Provider">Giphy</td><td data-label="Links that work"><code>giphy.com/gifs/…</code></td><td data-label="Notes"></td></tr>
+                                            <tr><td data-label="Provider">Tenor</td><td data-label="Links that work"><code>tenor.com/view/…</code></td><td data-label="Notes">Uses Tenor's embed script.</td></tr>
+                                            <tr><td data-label="Provider">imgur</td><td data-label="Links that work"><code>imgur.com/gallery/…</code>, <code>imgur.com/a/…</code></td><td data-label="Notes">Posts and albums. Single images aren't supported yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="ref-block" id="ref-js">
+                                <h3>JavaScript</h3>
+                                <p>uEmbed.js runs by itself when it loads (or when the page finishes loading, if you put it in <code>&lt;head&gt;</code>). For content you add later, either turn on <code>watch=1</code> or call it yourself:</p>
+                                <pre><code><span class="c">// Convert links in content you've just added: a selector, an element or a NodeList</span>
+uEmbed.init(<span class="s">'#comments'</span>);   <span class="c">// returns the number of embeds created</span>
+
+<span class="c">// Run your code after uEmbed.js has done its first pass</span>
+document.addEventListener(<span class="s">'uembedLoaded'</span>, () =&gt; { … });
+
+uEmbed.version;    <span class="c">// "2.0"</span>
+uEmbed.config;     <span class="c">// the options it's running with</span>
+uEmbed.providers;  <span class="c">// the provider list</span></code></pre>
+                            </div>
+
+                            <div class="ref-block" id="ref-css">
+                                <h3>Styling</h3>
+                                <p>Each embed is wrapped in a <code>&lt;div&gt;</code> you can style. <code>uembed.css</code> is added at the end of <code>&lt;head&gt;</code>, so to override it, use a slightly more specific selector (e.g. <code>main .uEmbedContainer</code>).</p>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead><tr><th>Hook</th><th>Where</th></tr></thead>
+                                        <tbody>
+                                            <tr><td data-label="Hook"><code>.uEmbedContainer</code></td><td data-label="Where">Every embed's wrapper (change it with <code>c=</code>)</td></tr>
+                                            <tr><td data-label="Hook"><code>.embedIsVideo</code>, <code>.embedIsAudio</code>, <code>.embedIsImage</code>, <code>.embedIsGeneric</code></td><td data-label="Where">On the wrapper, by kind of media</td></tr>
+                                            <tr><td data-label="Hook"><code>[data-uembed="youtube"]</code></td><td data-label="Where">On the wrapper, the provider's name: <code>youtube</code>, <code>vimeo</code>, <code>dailymotion</code>, <code>glomex</code>, <code>facebook</code>, <code>instagram</code>, <code>x</code>, <code>tiktok</code>, <code>spotify</code>, <code>soundcloud</code>, <code>flickr</code>, <code>giphy</code>, <code>tenor</code>, <code>imgur</code></td></tr>
+                                            <tr><td data-label="Hook"><code>.mediaIsYouTubeShorts</code>, <code>.mediaIsTikTok</code>, <code>.mediaIsSpotify</code>, <code>.mediaIsGlomex</code></td><td data-label="Where">On the iframe, for players with their own shape</td></tr>
+                                            <tr><td data-label="Hook"><code>.uEmbedThumb</code></td><td data-label="Where">The thumbnail card that links out (Dailymotion without <code>dm=</code>)</td></tr>
+                                            <tr><td data-label="Hook"><code>.uEmbedPlaceholder</code>, <code>.uEmbedNotLoaded</code></td><td data-label="Where">While an embed is loading, and if it fails</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Changelog -->
+            <section class="section changelog" id="changelog" aria-labelledby="changelog-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="changelog-title">Changelog</h2>
+                        <p class="lede">From the first tagged release in 2020 to the 2.0 rewrite. Older releases stay available in <a href="https://github.com/fevangelou/uembed.js/tree/main/docs/releases">releases/</a>.</p>
+                    </div>
+                    <ol class="releases" reversed>
+                        <li class="release major">
+                            <header><span class="v">2.0</span><time datetime="2026-12-06">6 December 2026</time></header>
+                            <div class="body">
+                                <div>
+                                    <h4>New</h4>
+                                    <ul>
+                                        <li>Spotify: tracks, albums, playlists, artists, episodes and shows.</li>
+                                        <li>Links alone on their own line convert without brackets (<code>bare=0</code> to turn off).</li>
+                                        <li>Links the editor turned into a link (<code>{&lt;a href…&gt;…&lt;/a&gt;}</code>) convert too.</li>
+                                        <li><code>mode=</code>: <code>dom</code> (new default) changes only the link, so other scripts keep working. <code>block</code> and <code>html</code> are also available.</li>
+                                        <li><code>watch=1</code> converts content added to the page later.</li>
+                                        <li><code>dm=</code> for your Dailymotion Player ID, with a thumbnail card when there isn't one.</li>
+                                        <li>YouTube <code>/live/</code>, <code>/embed/</code> and youtube-nocookie.com links, and start times from <code>t=</code>.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Faster and lighter on the page</h4>
+                                    <ul>
+                                        <li>Rewritten in modern JavaScript. The only global is <code>window.uEmbed</code>.</li>
+                                        <li>One pass and one write instead of rewriting the page once per embed: about 10 times faster on a long article, and earlier iframes no longer reload each time.</li>
+                                        <li>Third-party scripts (X, Instagram, Facebook, imgur, Tenor) are loaded once, after the page is updated. Fixes X's script loading once per post.</li>
+                                        <li>X posts no longer need an extra request before they render.</li>
+                                        <li>Works from <code>&lt;head&gt;</code> too: it waits for the page if needed.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Fixed</h4>
+                                    <ul>
+                                        <li>Dailymotion: embeds without a Player ID now fail at Dailymotion's end (September 2026); uEmbed shows a working thumbnail instead.</li>
+                                        <li>twitter.com links used a retired X endpoint.</li>
+                                        <li>Embeds could spill out of narrow columns (audio and images had a 320px minimum).</li>
+                                        <li>SoundCloud playlists get the taller player with their track list.</li>
+                                        <li>Provider titles are escaped, and <code>eval</code> is gone.</li>
+                                        <li>Links are matched by domain, so text like “vimeo.com” in brackets no longer counts as a link.</li>
+                                        <li>The script's CSP <code>nonce</code> is passed to the scripts it adds. Facebook SDK updated to v26.0.</li>
+                                        <li>The stylesheet path works from any folder and file name.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.11</span><time datetime="2025-09-17">17 September 2025</time></header>
+                            <ul><li>Glomex video support.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.10</span><time datetime="2025-06-10">10 June 2025</time></header>
+                            <ul><li>YouTube Shorts, embedded vertically.</li><li>TikTok switched to TikTok's own player, with no extra script.</li><li>Iframes load lazily, as they scroll into view.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.9</span><time datetime="2024-06-22">22 June 2024</time></header>
+                            <ul><li>Embeds keep their full width even when a site's theme tries to shrink iframes.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.8</span><time datetime="2023-05-15">15 May 2023</time></header>
+                            <ul><li>x.com links, alongside twitter.com.</li><li>A clear “Error loading embed” message when an embed fails.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.7</span><time datetime="2023-05-09">9 May 2023</time></header>
+                            <ul><li><code>uEmbed.init(element)</code> for content added after the page loads.</li><li>The <code>uembedLoaded</code> event.</li><li><code>dev=1</code> replaces the separate development build.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.6</span><time datetime="2023-04-26">26 April 2023</time></header>
+                            <ul><li>Facebook's root element is added without rewriting the page.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.5</span><time datetime="2023-04-25">25 April 2023</time></header>
+                            <ul><li>Provider scripts and lookups only run for links that matched a provider.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.4</span><time datetime="2023-04-20">20 April 2023</time></header>
+                            <ul><li>Tenor GIFs and Facebook Reels.</li><li>The stylesheet loads from the script's own folder, so uEmbed.js can be self-hosted.</li><li>Provider scripts are queued and added after the page is processed.</li><li>500px support removed.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.3</span><time datetime="2023-04-08">8 April 2023</time></header>
+                            <ul><li>TikTok support.</li><li><code>context=</code> to scan only part of the page.</li><li>New link matching, which needs a browser from 2019 or later.</li><li>MEGA TV support removed.</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.2</span><time datetime="2020-03-04">4–20 March 2020</time></header>
+                            <ul><li>Giphy support (1.2.0).</li><li>Smaller script: the built-in XHR request code was removed (1.2.0).</li><li>Instagram embed sizing tweak (1.2.1).</li></ul>
+                        </li>
+                        <li class="release">
+                            <header><span class="v">1.1</span><time datetime="2020-03-03">3 March 2020</time></header>
+                            <ul><li>First tagged release: YouTube, Vimeo, Dailymotion, Facebook, Instagram, Twitter, SoundCloud, Flickr, imgur, 500px and MEGA TV.</li><li>Options for brackets (<code>b</code>), responsive mode (<code>r</code>), size (<code>w</code>, <code>h</code>) and container class (<code>c</code>).</li></ul>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <div class="footer-grid">
+                    <div>
+                        <a class="brand" href="#top" aria-label="uEmbed.js, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 416.8 72" aria-hidden="true" focusable="false"><g transform="scale(0.64)" style="isolation:isolate"><g transform="translate(0 0)" fill="none" stroke="#0078bf" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34 8 C21 8 18 14 18 26 L18 38 C18 46 14 50 6 50 C14 50 18 54 18 62 L18 74 C18 86 21 92 34 92"/><path d="M86 8 C99 8 102 14 102 26 L102 38 C102 46 106 50 114 50 C106 50 102 54 102 62 L102 74 C102 86 99 92 86 92"/></g><g transform="translate(5 4)" fill="none" stroke="#ff48b0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:multiply"><path d="M34 8 C21 8 18 14 18 26 L18 38 C18 46 14 50 6 50 C14 50 18 54 18 62 L18 74 C18 86 21 92 34 92"/><path d="M86 8 C99 8 102 14 102 26 L102 38 C102 46 106 50 114 50 C106 50 102 54 102 62 L102 74 C102 86 99 92 86 92"/></g><path d="M45 36 L45 57 C45 72 75 72 75 57 L75 36" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(93.4 53)" fill="currentColor"><path d="M15.552 0.896Q9.536 0.896 6.4959999999999996 -3.168Q3.456 -7.232 3.456 -15.552V-33.792H13.824V-16.896Q13.824 -12.16 15.232 -9.824Q16.64 -7.488 19.52 -7.488Q21.248 -7.488 22.496000000000002 -8.352Q23.744 -9.216000000000001 24.608 -10.784Q25.472 -12.352 25.888 -14.4Q26.304000000000002 -16.448 26.304000000000002 -18.88V-33.792H36.608000000000004V-13.696V0.0H28.416L28.224 -10.432H26.944Q25.984 -6.464 24.544 -3.936Q23.104 -1.408 20.927999999999997 -0.25599999999999995Q18.752 0.896 15.552 0.896ZM43.712 0.0V-42.24H54.08V0.0ZM51.2 0.0V-8.32H77.24799999999999V0.0ZM51.2 -17.536V-25.024H73.98400000000001V-17.536ZM51.2 -33.984V-42.24H77.056V-33.984ZM82.432 0.0V-21.824V-33.792H90.56L90.688 -23.872H91.968Q92.864 -27.52 94.336 -29.92Q95.80799999999999 -32.32 97.91999999999999 -33.504000000000005Q100.032 -34.688 102.848 -34.688Q105.792 -34.688 107.744 -33.44Q109.696 -32.192 110.848 -29.792Q112.0 -27.392 112.384 -23.872H113.47200000000001Q114.49600000000001 -27.648 116.16 -30.048000000000002Q117.824 -32.448 120.128 -33.568Q122.432 -34.688 125.12 -34.688Q128.0 -34.688 130.144 -33.568Q132.288 -32.448 133.728 -30.240000000000002Q135.168 -28.032 135.872 -24.736Q136.576 -21.44 136.576 -17.088V0.0H126.208V-15.808Q126.208 -19.2 125.664 -21.439999999999998Q125.12 -23.68 123.968 -24.8Q122.816 -25.92 121.024 -25.92Q118.976 -25.92 117.536 -24.576Q116.096 -23.232 115.328 -20.832Q114.56 -18.432000000000002 114.56 -15.424V0.0H104.44800000000001V-15.616Q104.44800000000001 -19.136 103.84 -21.375999999999998Q103.232 -23.616 102.048 -24.768Q100.864 -25.92 99.072 -25.92Q97.024 -25.92 95.616 -24.576Q94.208 -23.232 93.47200000000001 -20.832Q92.736 -18.432000000000002 92.736 -15.424V0.0ZM164.16 0.896Q160.96 0.896 158.56 -0.32Q156.16 -1.536 154.656 -3.968Q153.15200000000002 -6.4 152.64000000000001 -9.984H151.424L151.232 0.0H142.784V-16.576V-46.08H153.088V-34.88Q153.088 -33.344 152.864 -31.648000000000003Q152.64000000000001 -29.952 152.288 -28.096000000000004Q151.936 -26.240000000000002 151.552 -24.128H153.024Q153.92000000000002 -27.584 155.392 -29.887999999999998Q156.864 -32.192 159.072 -33.376000000000005Q161.28 -34.56 164.288 -34.56Q168.512 -34.56 171.61599999999999 -32.384Q174.72 -30.208000000000002 176.44799999999998 -26.208000000000002Q178.176 -22.208000000000002 178.176 -16.64Q178.176 -11.264 176.48 -7.327999999999999Q174.784 -3.392 171.648 -1.248Q168.512 0.896 164.16 0.896ZM160.32 -7.424Q162.43200000000002 -7.424 164.032 -8.608Q165.632 -9.792 166.496 -11.936Q167.36 -14.08 167.36 -16.96Q167.36 -19.904 166.52800000000002 -21.984Q165.696 -24.064 164.192 -25.216Q162.688 -26.368000000000002 160.576 -26.368000000000002Q159.168 -26.368000000000002 157.984 -25.856Q156.8 -25.344 155.904 -24.448Q155.008 -23.552 154.368 -22.432000000000002Q153.728 -21.312 153.40800000000002 -20.064Q153.088 -18.816 153.088 -17.6V-16.256Q153.088 -14.912 153.47199999999998 -13.376000000000001Q153.856 -11.84 154.72 -10.496Q155.584 -9.152000000000001 156.96 -8.288Q158.336 -7.424 160.32 -7.424ZM199.04000000000002 0.896Q194.816 0.896 191.488 -0.22400000000000003Q188.16000000000003 -1.344 185.824 -3.52Q183.488 -5.696 182.272 -8.896Q181.056 -12.096 181.056 -16.256Q181.056 -20.288 182.24 -23.68Q183.424 -27.072 185.632 -29.536Q187.84 -32.0 191.072 -33.344Q194.304 -34.688 198.336 -34.688Q202.43200000000002 -34.688 205.536 -33.376000000000005Q208.64000000000001 -32.064 210.656 -29.503999999999998Q212.67200000000003 -26.944 213.632 -23.264Q214.592 -19.584 214.27200000000002 -14.848L187.84 -14.656V-20.032L208.38400000000001 -20.224L204.73600000000002 -17.728Q205.18400000000003 -20.928 204.35200000000003 -22.944000000000003Q203.52 -24.96 201.92000000000002 -25.887999999999998Q200.32000000000002 -26.816 198.464 -26.816Q196.22400000000002 -26.816 194.52800000000002 -25.6Q192.83200000000002 -24.384 191.872 -22.08Q190.912 -19.776 190.912 -16.448Q190.912 -11.200000000000001 193.18400000000003 -8.832Q195.45600000000002 -6.464 198.976 -6.464Q200.704 -6.464 201.856 -6.944000000000001Q203.008 -7.424 203.74400000000003 -8.16Q204.48000000000002 -8.896 204.89600000000002 -9.792000000000002Q205.312 -10.688 205.568 -11.52L214.52800000000002 -9.6Q214.01600000000002 -7.232 212.89600000000002 -5.312Q211.776 -3.392 209.888 -1.984Q208.0 -0.5760000000000001 205.344 0.15999999999999998Q202.68800000000002 0.896 199.04000000000002 0.896ZM231.61599999999999 0.896Q227.392 0.896 224.224 -1.248Q221.05599999999998 -3.392 219.26399999999998 -7.3919999999999995Q217.47199999999998 -11.392 217.47199999999998 -16.96Q217.47199999999998 -22.080000000000002 219.00799999999998 -26.048000000000002Q220.54399999999998 -30.016000000000002 223.584 -32.288000000000004Q226.624 -34.56 231.10399999999998 -34.56Q234.304 -34.56 236.512 -33.408Q238.72 -32.256 240.192 -29.951999999999998Q241.664 -27.648 242.56 -24.128H244.16Q243.712 -26.304000000000002 243.32799999999997 -28.256Q242.944 -30.208000000000002 242.71999999999997 -31.904000000000003Q242.49599999999998 -33.6 242.49599999999998 -34.88V-46.08H252.86399999999998V-16.512V0.0H244.416L244.28799999999998 -9.984H242.88Q242.176 -6.144 240.672 -3.744Q239.168 -1.344 236.89600000000002 -0.22400000000000003Q234.624 0.896 231.61599999999999 0.896ZM235.328 -7.424Q237.31199999999998 -7.424 238.688 -8.288Q240.064 -9.152000000000001 240.89600000000002 -10.496Q241.728 -11.84 242.112 -13.376000000000001Q242.49599999999998 -14.912 242.49599999999998 -16.256V-17.6Q242.49599999999998 -18.816 242.176 -20.032Q241.856 -21.248 241.248 -22.4Q240.64 -23.552 239.74399999999997 -24.448Q238.84799999999998 -25.344 237.664 -25.856Q236.48 -26.368000000000002 235.072 -26.368000000000002Q232.95999999999998 -26.368000000000002 231.456 -25.216Q229.952 -24.064 229.152 -21.951999999999998Q228.352 -19.84 228.352 -16.96Q228.352 -14.08 229.184 -11.936Q230.016 -9.792 231.61599999999999 -8.608Q233.216 -7.424 235.328 -7.424Z"/><path d="M263.552 0.8320000000000001Q260.224 0.8320000000000001 258.592 -0.576Q256.96 -1.984 256.96 -4.928Q256.96 -7.936 258.592 -9.344000000000001Q260.224 -10.752 263.552 -10.752Q266.944 -10.752 268.608 -9.344000000000001Q270.272 -7.936 270.272 -4.928Q270.272 0.8320000000000001 263.552 0.8320000000000001ZM271.74399999999997 13.312000000000001Q271.424 13.312000000000001 271.23199999999997 13.312000000000001Q271.03999999999996 13.312000000000001 270.784 13.312000000000001L269.952 4.5440000000000005Q272.448 4.224 273.472 3.2640000000000002Q274.496 2.3040000000000003 274.496 -0.192V-33.792H284.864V0.384Q284.864 3.84 284.0 6.304Q283.13599999999997 8.768 281.472 10.304Q279.808 11.84 277.344 12.576Q274.88 13.312000000000001 271.74399999999997 13.312000000000001ZM279.68 -38.528Q276.736 -38.528 275.168 -39.775999999999996Q273.59999999999997 -41.024 273.59999999999997 -43.328Q273.59999999999997 -45.76 275.168 -47.007999999999996Q276.736 -48.256 279.68 -48.256Q282.688 -48.256 284.256 -47.007999999999996Q285.824 -45.76 285.824 -43.392Q285.824 -41.024 284.256 -39.775999999999996Q282.688 -38.528 279.68 -38.528ZM305.34399999999994 0.896Q301.95199999999994 0.896 299.19999999999993 0.28800000000000003Q296.448 -0.32 294.4 -1.472Q292.352 -2.624 291.03999999999996 -4.256Q289.72799999999995 -5.888 289.21599999999995 -7.872L296.89599999999996 -11.264Q297.34399999999994 -10.176 298.46399999999994 -9.056000000000001Q299.58399999999995 -7.936 301.472 -7.232Q303.35999999999996 -6.5280000000000005 306.04799999999994 -6.5280000000000005Q308.60799999999995 -6.5280000000000005 310.04799999999994 -7.264Q311.48799999999994 -8.0 311.48799999999994 -9.408Q311.48799999999994 -10.432 310.688 -11.04Q309.888 -11.648 308.288 -12.128Q306.688 -12.608 304.31999999999994 -13.056000000000001Q301.888 -13.568 299.39199999999994 -14.24Q296.89599999999996 -14.912 294.71999999999997 -16.096Q292.544 -17.28 291.23199999999997 -19.232Q289.91999999999996 -21.184 289.91999999999996 -24.192Q289.91999999999996 -27.328 291.58399999999995 -29.664Q293.248 -32.0 296.544 -33.344Q299.84 -34.688 304.57599999999996 -34.688Q308.79999999999995 -34.688 312.0 -33.6Q315.2 -32.512 317.34399999999994 -30.496000000000002Q319.48799999999994 -28.48 320.31999999999994 -25.664L312.06399999999996 -22.72Q311.74399999999997 -24.128 310.75199999999995 -25.152Q309.76 -26.176000000000002 308.256 -26.72Q306.75199999999995 -27.264 304.70399999999995 -27.264Q302.20799999999997 -27.264 300.832 -26.496000000000002Q299.45599999999996 -25.728 299.45599999999996 -24.448Q299.45599999999996 -23.424 300.38399999999996 -22.752000000000002Q301.31199999999995 -22.080000000000002 303.03999999999996 -21.632Q304.768 -21.184 307.13599999999997 -20.672Q309.63199999999995 -20.16 312.09599999999995 -19.488Q314.55999999999995 -18.816 316.57599999999996 -17.695999999999998Q318.592 -16.576 319.77599999999995 -14.752Q320.96 -12.928 320.96 -10.048Q320.96 -6.656000000000001 319.168 -4.192Q317.376 -1.728 313.888 -0.416Q310.4 0.896 305.34399999999994 0.896Z"/></g></svg></a>
+                        <p class="footer-about">Paste a link, get a responsive embed. Made by <a href="https://nuevvo.com">Nuevvo</a> for editors who'd rather not touch HTML.</p>
+                    </div>
+                    <div>
+                        <h4>Project</h4>
+                        <ul>
+                            <li><a href="demo/">Demo site</a></li>
+                            <li><a href="https://github.com/fevangelou/uembed.js">Source on GitHub</a></li>
+                            <li><a href="#changelog">Changelog</a></li>
+                            <li><a href="releases/2.0/uembed.js">Download uembed.js 2.0</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Follow Nuevvo</h4>
+                        <ul class="social">
+                            <li><a href="https://x.com/nuevvo" aria-label="Nuevvo on X"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-twitter-x"></use></svg></a></li>
+                            <li><a href="https://www.facebook.com/nuevvo" aria-label="Nuevvo on Facebook"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-facebook"></use></svg></a></li>
+                            <li><a href="https://github.com/fevangelou/uembed.js" aria-label="uEmbed.js on GitHub"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-github"></use></svg></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="colophon">
+                    <span>© 2018–2026 Nuevvo Webware P.C.</span>
+                    <span>Hero photo: AC/DC, Buenos Aires 2009, by Ed Vill (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>). Fonts: Bricolage Grotesque, JetBrains Mono (OFL). Icons: <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> (MIT).</span>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/site.js" defer></script>
+        <script src="releases/2.0/uembed.js?context=uembed-live"></script>
+    </body>
+</html>
