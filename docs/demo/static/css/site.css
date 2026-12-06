@@ -220,3 +220,10 @@ main .ink-panel .uEmbedContainer {margin:16px 0 0;}
 @media (max-width:640px) {.footer-grid {grid-template-columns:1fr;}}
 
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto;}}
+
+/* Foo week: second row of posts */
+.row-gap {margin-top:var(--gap);align-items:start;}
+.opener h3 {font-size:1.9rem;margin:6px 0 12px;}
+.opener p {font-size:1.05rem;}
+main .opener .uEmbedContainer {margin:18px 0 8px;}
+.opener p {margin:0 0 0.8em;}
